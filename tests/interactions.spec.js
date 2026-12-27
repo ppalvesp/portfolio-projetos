@@ -29,10 +29,10 @@ test("project details support keyboard, focus restoration and full calculator st
   await expect(opener).toBeFocused();
 });
 
-test("filters select matching projects while preserving the calculator", async ({ page }) => {
+test("filters select matching projects while preserving the Guild Fortress", async ({ page }) => {
   const grid = page.locator(".project-grid");
-  await expect(grid.getByRole("article")).toHaveCount(7);
-  for (const [area, count] of [["Web", 2], ["IA", 3], ["Automação", 3], ["Discord", 1], ["Windows", 2], ["Todos", 7]]) {
+  await expect(grid.getByRole("article")).toHaveCount(10);
+  for (const [area, count] of [["Web", 4], ["Backend", 3], ["IA", 4], ["Automação", 5], ["Discord", 1], ["Windows", 4], ["Todos", 10]]) {
     const filter = page.getByRole("button", { name: area, exact: true });
     await filter.click();
     await expect(filter).toHaveAttribute("aria-pressed", "true");
@@ -85,13 +85,32 @@ test("contact links expose the email and phone", async ({ page }) => {
     .toHaveAttribute("href", "tel:+5562986264525");
 });
 
-test("featured calculator preview shows combat stats and effective HP comparison", async ({ page }) => {
-  const preview = page.locator(".featured-visual");
-  await expect(preview.getByText("112.500")).toBeVisible();
-  await expect(preview.getByText("DR", { exact: true })).toBeVisible();
-  await expect(preview.getByText("EVASÃO")).toBeVisible();
-  await expect(preview.getByText("+5,00% de HP efetivo")).toBeVisible();
-  expect(await preview.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+test("featured Guild Fortress describes collaboration and verified evidence without linking private repositories", async ({ page }) => {
+  const section = page.locator("#projeto-principal");
+  await expect(section.getByRole("heading", { name: /Guild Fortress/ })).toBeVisible();
+  await expect(section.getByText("API e regras de negócio", { exact: true })).toBeVisible();
+  await expect(section.getByText(/Backend original do mantenedor/)).toBeVisible();
+  await section.getByRole("button", { name: "Conhecer projeto: Guild Fortress Portal" }).click();
+  const dialog = page.getByRole("dialog", { name: "Guild Fortress Portal" });
+  await expect(dialog.getByRole("heading", { name: "Minha contribuição" })).toBeVisible();
+  await expect(dialog.getByText(/backend original pertence ao mantenedor/)).toBeVisible();
+  await expect(dialog.getByText(/Duas pull requests/)).toBeVisible();
+  await expect(dialog.getByRole("link")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+});
+
+test("recent technical projects include verifiable evidence and keep private data private", async ({ page }) => {
+  await page.getByRole("button", { name: "Conhecer projeto: Backend Cognitive Lab" }).click();
+  const lab = page.getByRole("dialog");
+  await expect(lab.getByText("JWT", { exact: true })).toBeVisible();
+  await expect(lab.getByRole("link", { name: "Ver repositório público" })).toHaveAttribute("href", "https://github.com/ppalvesp/backend-cognitive-lab");
+  await page.keyboard.press("Escape");
+  await expect(lab).toHaveCount(0);
+  await page.getByRole("button", { name: "Conhecer projeto: Nubank → Notion Sync" }).click();
+  const sync = page.getByRole("dialog");
+  await expect(sync.getByText(/Sete testes de regressão aprovados/)).toBeVisible();
+  await expect(sync.getByRole("link")).toHaveCount(0);
 });
 
 test("agent IDE opens with its animated demo and retains the real interface capture", async ({ page }) => {

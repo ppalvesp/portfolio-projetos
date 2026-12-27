@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 
 const previewUrl = path => `${import.meta.env.BASE_URL}${path}`;
 
-const projects = [
+const previousProjects = [
   {
-    number: "02",
+    number: "06",
     category: "FERRAMENTA DE DESENVOLVIMENTO",
     title: "Agente de desenvolvimento com IA",
     description:
@@ -17,7 +17,7 @@ const projects = [
     previewNote: "Este agente é usado dentro do VS Code e não possui uma interface própria para capturar.",
   },
   {
-    number: "03",
+    number: "07",
     category: "VISUALIZAÇÃO DE AGENTES",
     title: "IDE de visualização de agentes",
     description:
@@ -43,13 +43,13 @@ const projects = [
     ],
   },
   {
-    number: "04",
+    number: "08",
     category: "AUTOMAÇÃO PARA WINDOWS",
     title: "Otimizador de Windows",
     description:
       "Ferramenta para investigar problemas de desempenho e preparar propostas de ajustes reversíveis, sempre com revisão e aprovação humana.",
     technologies: ["Python", "APIs de IA", "Testes automatizados"],
-    areas: ["IA", "Automação"],
+    areas: ["IA", "Automação", "Windows"],
     features: ["Investigação de desempenho", "Propostas de ajustes reversíveis", "Revisão e aprovação humana antes de alterações"],
     challenge: "Preparar ajustes reversíveis sem aplicar mudanças no computador antes da revisão humana.",
     status: "Em desenvolvimento · Código-fonte privado",
@@ -62,7 +62,7 @@ const projects = [
     ],
   },
   {
-    number: "05",
+    number: "09",
     category: "COMUNIDADE · DISCORD",
     title: "Bot de acompanhamento",
     description:
@@ -75,7 +75,7 @@ const projects = [
     previewNote: "Ainda não há uma captura de uma conversa de teste do bot sem dados da comunidade.",
   },
   {
-    number: "06",
+    number: "10",
     category: "PRIMEIROS PASSOS NA WEB",
     title: "Portfólio pessoal",
     description: "Projeto de estudo em HTML e CSS, com páginas de apresentação pessoal e currículo.",
@@ -87,21 +87,22 @@ const projects = [
     previewNote: "A cópia local deste projeto não está disponível para captura. O repositório público pode ser consultado abaixo.",
   },
   {
-    number: "07",
+    number: "04",
     category: "APP WINDOWS · TREINO DE MIRA",
     title: "Aim Log",
     description:
       "Aplicativo desktop para organizar treinos de mira, acompanhar benchmarks e consultar a evolução das habilidades no KovaaK's.",
-    technologies: ["JavaScript", "React", "Electron"],
-    areas: ["Windows"],
-    features: ["Rotina de treino e benchmarks guiados", "Registro local de sessões e resultados", "Distribuição de instaladores e atualizações para Windows"],
+    technologies: ["JavaScript", "React", "Electron", "GitHub Actions"],
+    areas: ["Windows", "Automação"],
+    features: ["Rotina de treino e benchmarks guiados", "Importação automatizada de resultados e persistência local", "Testes de armazenamento e atualização", "Distribuição por GitHub Releases e pipeline de build Windows"],
+    evidence: "Versão 1.1.5 disponibilizada publicamente para Windows.",
     challenge: "Organizar sessões de treino e benchmarks sem perder o histórico local e sem confundir resultados de modos diferentes.",
     status: "Aplicativo Windows · Código-fonte privado",
     repository: "https://github.com/ppalvesp/aim-progress-app",
     previewNote: "A distribuição pública contém instaladores e metadados; o código-fonte não é publicado.",
   },
   {
-    number: "08",
+    number: "11",
     category: "AUTOMAÇÃO · PREPARAÇÃO DO WINDOWS",
     title: "Script de preparação pós-formatação",
     description:
@@ -130,6 +131,8 @@ const calculatorTechnologies = [
 ];
 
 const calculatorProject = {
+  number: "05",
+  areas: ["Web", "Backend"],
   title: "Calculadora de HP efetivo",
   category: "BLACK DESERT ONLINE · PvP",
   description: "Análise de dano, sobrevivência e melhorias de equipamento para guerras de larga escala em Black Desert Online.",
@@ -157,6 +160,74 @@ const calculatorProject = {
     },
   ],
 };
+
+const guildFortressProject = {
+  number: "01",
+  category: "PROJETO COLABORATIVO · FULL-STACK",
+  title: "Guild Fortress Portal",
+  description: "Contribuição full-stack para uma plataforma de gestão de comunidades, incluindo integração com Discord, implementação de fluxos de recrutamento, alterações em APIs, migrações de banco de dados e testes automatizados.",
+  technologies: ["React", "TypeScript", "Python", "REST APIs", "MySQL", "SQLite (testes)", "Discord OAuth2", "Testes automatizados", "Git"],
+  areas: ["Web", "Backend", "Discord"],
+  contribution: "Desenvolvimento do portal do jogador e da equipe administrativa, integrado ao sistema existente. O backend original pertence ao mantenedor do Guild Fortress; minhas contribuições ampliaram serviços, rotas, regras de negócio e modelos de dados do recrutamento.",
+  features: [
+    "Integração do fluxo de login Discord, gestão de sessão e interfaces por perfil de acesso",
+    "Avaliação PvP e estágio probatório: etapas, decisões administrativas, cargos e mensagens",
+    "Alterações em serviços Python, endpoints da API, modelos de dados e migração SQL",
+    "Correções de configuração, mensagens de onboarding e transições de cargos",
+    "Testes de regressão no backend e testes da interface, incluindo navegador",
+  ],
+  challenge: "Integrar novas funcionalidades ao backend existente sem quebrar permissões, consistência dos dados ou fluxos de recrutamento; trabalhar com branches, revisão e integração das contribuições pelo mantenedor.",
+  evidence: "Duas pull requests com alterações efetivas de código foram incorporadas à branch principal pelo mantenedor. Uma contribuição registra 210 testes de backend e 134 de frontend aprovados; a seguinte registra 214 testes de backend e 134 de frontend. O backend original não é de minha autoria.",
+  status: "Colaboração em projeto existente · Repositórios privados",
+  previewNote: "Descrição técnica da contribuição. Capturas e código do projeto privado não são publicados.",
+};
+
+const backendLabProject = {
+  number: "02",
+  category: "APLICATIVO DESKTOP · BACKEND / IA",
+  title: "Backend Cognitive Lab",
+  description: "Aplicativo para estudar engenharia backend com aprendizagem ativa, tutor de IA, prática em Python e SQL e revisão espaçada.",
+  technologies: ["Python", "FastAPI", "Next.js", "TypeScript", "SQLAlchemy", "SQLite", "JWT", "RAG", "MCP", "Tauri / Rust"],
+  areas: ["Web", "Backend", "IA", "Windows"],
+  features: [
+    "API FastAPI com cadastro e login por e-mail e senha, JWT e persistência de dados",
+    "Banco SQLite embarcado, modelos de dados e migrações",
+    "Tutor com RAG e integração MCP; exercícios de Python e SQL",
+    "Empacotamento desktop para Windows, atualizações assinadas e testes automatizados",
+  ],
+  challenge: "Integrar uma aplicação de aprendizado com um motor local de IA e uma API Python, mantendo persistência, distribuição e atualização do aplicativo.",
+  evidence: "Versão 0.3.42 publicada com instalador Windows, assinatura e metadados de atualização.",
+  repository: "https://github.com/ppalvesp/backend-cognitive-lab",
+  status: "Projeto pessoal · Código-fonte público",
+  previewNote: "O repositório público inclui documentação, código e instaladores; nenhuma captura ilustrativa é apresentada como tela real.",
+};
+
+const nubankProject = {
+  number: "03",
+  category: "AUTOMAÇÃO · INTEGRAÇÃO DE DADOS",
+  title: "Nubank → Notion Sync",
+  description: "Automação em Python que importa CSVs de transações para o Notion, conciliando registros, categorizando despesas e evitando lançamentos duplicados.",
+  technologies: ["Python", "Notion API", "CSV", "Testes de regressão"],
+  areas: ["Backend", "Automação"],
+  features: [
+    "Normalização de dados de fatura e extrato, regras de categorização e deduplicação",
+    "Simulação prévia da importação e retentativas em falhas de API",
+    "Preservação do CSV quando há importação parcial; reexecução sem duplicar registros",
+    "Testes automatizados com dados fictícios e respostas de API simuladas",
+  ],
+  challenge: "Garantir consistência numa integração de dados sujeita a falhas parciais e limites da API, sem expor informações financeiras.",
+  evidence: "Sete testes de regressão aprovados para cenários incluindo falhas de API, duplicidade e reimportação.",
+  status: "Automação pessoal · Código-fonte privado",
+  previewNote: "O projeto é descrito sem expor transações, documentos, credenciais ou dados pessoais.",
+};
+
+const projects = [
+  backendLabProject,
+  nubankProject,
+  previousProjects.find(project => project.title === "Aim Log"),
+  calculatorProject,
+  ...previousProjects.filter(project => project.title !== "Aim Log"),
+];
 
 const navigation = [
   { id: "projeto-principal", label: "Destaque" },
@@ -377,6 +448,8 @@ function ProjectDetails({ project, onDismiss }) {
       </div>
       <h2 id="dialog-title">{project.title}</h2>
       <p className="dialog-description">{project.description}</p>
+      {project.contribution && <><h3>Minha contribuição</h3><p>{project.contribution}</p></>}
+      {project.evidence && <><h3>Resultados e validação</h3><p>{project.evidence}</p></>}
       <ProjectGallery project={project} />
       <h3>Recursos</h3>
       <ul className="dialog-features">
@@ -467,93 +540,61 @@ function HeroArtwork() {
 }
 
 function FeaturedProject({ onOpen }) {
+  const project = guildFortressProject;
   return (
     <section className="featured-section" id="projeto-principal" aria-labelledby="featured-title" data-reveal>
       <div className="page-wrap">
         <div className="section-kicker">
           <span>01 — PROJETO EM DESTAQUE</span>
           <span className="kicker-rule" aria-hidden="true" />
-          <span>BLACK DESERT ONLINE</span>
+          <span>CONTRIBUIÇÃO FULL-STACK</span>
         </div>
         <article className="featured-card">
           <div className="featured-copy">
-            <p className="eyebrow">ANÁLISE DE BUILDS · PvP</p>
-            <h2 id="featured-title">
-              Calculadora para
-              <br />
-              <em>HP efetivo</em>
-            </h2>
-            <p>
-              Uma ferramenta especializada para comparar dano e sobrevivência em guerras de larga escala.
-              Ela organiza os dados da build e ajuda a planejar melhorias de equipamento sem perder de vista desempenho e custo.
-            </p>
+            <p className="eyebrow">DESENVOLVIMENTO COLABORATIVO</p>
+            <h2 id="featured-title">Guild Fortress<br /><em>Portal</em></h2>
+            <p>{project.description}</p>
             <ul className="feature-list" aria-label="Principais recursos">
-              <li>Builds sugeridas</li>
-              <li>Curva de dano e sobrevivência</li>
-              <li>Guia de upgrade</li>
+              <li>Portal do jogador e da staff</li>
+              <li>Autenticação integrada ao Discord</li>
+              <li>Regras de negócio e migrações SQL</li>
             </ul>
-            <TechnologyTags technologies={calculatorTechnologies} />
+            <TechnologyTags technologies={project.technologies} />
             <button
               type="button"
               className="project-details-button"
               aria-haspopup="dialog"
-              aria-label="Conhecer projeto: Calculadora de HP efetivo"
-              onClick={event => onOpen(calculatorProject, event.currentTarget)}
+              aria-label={"Conhecer projeto: " + project.title}
+              onClick={event => onOpen(project, event.currentTarget)}
             >
               Conhecer projeto <span aria-hidden="true">↗</span>
             </button>
-            <p className="project-status">
-              <span className="status-dot" aria-hidden="true" />
-              Em desenvolvimento · Código-fonte privado
-            </p>
+            <p className="project-status"><span className="status-dot" aria-hidden="true" />{project.status}</p>
           </div>
-          <div className="featured-visual" aria-hidden="true">
-            <div className="calc-window-bar">
-              <span className="calc-app-icon">◇</span>
-              <span>CALCULADORA DE HP EFETIVO</span>
-              <span className="calc-game-tag">BDO / PvP</span>
+          <div className="featured-visual contribution-visual" aria-label="Resumo técnico das contribuições">
+            <div className="contribution-caption">
+              <span>CONTRIBUIÇÃO · ARQUITETURA</span>
+              <span>GUILD FORTRESS</span>
             </div>
-            <div className="calc-dashboard">
-              <div className="calc-defender">
-                <p className="calc-panel-label"><i /> DEFENSOR</p>
-                <div className="calc-stat-row">
-                  <span>DR</span>
-                  <strong>850</strong>
-                  <span className="calc-stat-track"><i className="stat-dr" /></span>
-                </div>
-                <div className="calc-stat-row">
-                  <span>EVASÃO</span>
-                  <strong>1.100</strong>
-                  <span className="calc-stat-track"><i className="stat-evasion" /></span>
-                </div>
-                <div className="calc-stat-row">
-                  <span>HP</span>
-                  <strong>15.000</strong>
-                  <span className="calc-stat-track"><i className="stat-hp" /></span>
-                </div>
+            <div className="contribution-flow">
+              <div className="contribution-layer">
+                <span className="layer-index">01</span>
+                <div><h3>Interface web</h3><p>React · TypeScript · portal do jogador e da staff</p></div>
               </div>
-              <div className="calc-result">
-                <div className="calc-result-heading">
-                  <span>HP EFETIVO</span>
-                  <span>BUILD ATUAL</span>
-                </div>
-                <strong className="calc-result-value">112.500</strong>
-                <span className="calc-result-context">7,50× do HP base</span>
-                <div className="calc-result-meter"><i /></div>
-                <div className="calc-combat-stats">
-                  <span>DANO MÉDIO <strong>140</strong></span>
-                  <span>CHANCE DE ERRO <strong>0,0%</strong></span>
-                </div>
-                <div className="calc-upgrade">
-                  <span>PRÓXIMOS 10 PONTOS · DR</span>
-                  <strong>+5,00% de HP efetivo</strong>
-                </div>
+              <div className="contribution-layer">
+                <span className="layer-index">02</span>
+                <div><h3>API e regras de negócio</h3><p>Python · recrutamento · integração com Discord</p></div>
+              </div>
+              <div className="contribution-layer">
+                <span className="layer-index">03</span>
+                <div><h3>Persistência e validação</h3><p>MySQL · migrações · testes de regressão</p></div>
               </div>
             </div>
-            <div className="calc-window-footer">
-              <span><i /> ATACANTE · PA 1.050 · PRECISÃO 1.330</span>
-              <span>ANÁLISE PvP</span>
+            <div className="contribution-proof">
+              <div><strong>2</strong><span>PRs com alterações<br />incorporadas à main</span></div>
+              <div><strong>Full-stack</strong><span>Frontend próprio, contribuições<br />ao backend existente</span></div>
             </div>
+            <p className="contribution-note">Visão esquemática das áreas de atuação, não uma captura do produto. Backend original do mantenedor.</p>
           </div>
         </article>
       </div>
@@ -615,22 +656,21 @@ function App() {
           <div className="hero-copy">
             <p className="eyebrow">
               <span className="status-dot" aria-hidden="true" />
-              DESENVOLVIMENTO / AUTOMAÇÃO / IA
+              DESENVOLVIMENTO DE SOFTWARE / AUTOMAÇÃO / IA
             </p>
             <h1 id="hero-title">
-              Curiosidade vira
+              Pedro Paulo
               <br />
-              <em>código.</em> Código vira
-              <br />
-              ferramentas.
+              <em>Pessoa.</em>
             </h1>
+            <p className="hero-role">Desenvolvimento de software · Em formação</p>
             <p className="hero-description">
-              Um portfólio de projetos práticos em web, automação e inteligência artificial —
-              construídos para aprender, experimentar e resolver problemas reais.
+              Projetos pessoais e contribuições colaborativas em desenvolvimento web, backend, APIs, bancos de dados, automação e inteligência artificial, com foco em resolver problemas reais.
             </p>
-            <a className="text-link" href="#projetos">
-              Explorar projetos <span aria-hidden="true">↓</span>
-            </a>
+            <div className="hero-actions">
+              <a className="text-link" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
+              <a className="text-link" href="#sobre">Contato</a>
+            </div>
           </div>
           <HeroArtwork />
           <div className="hero-index">
@@ -645,15 +685,15 @@ function App() {
         <section className="projects-section page-wrap" id="projetos" aria-labelledby="projects-title" data-reveal>
           <div className="section-heading">
             <div>
-              <p className="eyebrow">LABORATÓRIO DE IDEIAS</p>
+              <p className="eyebrow">PROJETOS E COMPETÊNCIAS</p>
               <h2 id="projects-title">
-                Projetos em<span className="gold-dot"> construção.</span>
+                Projetos<span className="gold-dot"> selecionados.</span>
               </h2>
             </div>
-            <p>Experimentação em diferentes áreas, do desenvolvimento web à coordenação de agentes de IA.</p>
+            <p>Aplicações, integrações e ferramentas em diferentes estágios, da automação à entrega de software.</p>
           </div>
           <div className="project-filters" role="group" aria-label="Filtrar outros projetos por área">
-            {["Todos", "Web", "IA", "Automação", "Discord", "Windows"].map(filter => (
+            {["Todos", "Web", "Backend", "IA", "Automação", "Discord", "Windows"].map(filter => (
               <button key={filter} type="button" aria-pressed={area === filter} onClick={() => setArea(filter)}>
                 {filter}
               </button>
@@ -661,7 +701,7 @@ function App() {
           </div>
           <p className="filter-summary" role="status">
             {visibleProjects.length} {visibleProjects.length === 1 ? "projeto" : "projetos"}
-            {area === "Todos" ? " em todas as áreas" : ` na área ${area}`}. A calculadora permanece em destaque acima.
+            {area === "Todos" ? " em todas as áreas" : ` na área ${area}`}. O Guild Fortress permanece em destaque acima.
           </p>
           <div className="project-grid">
             {visibleProjects.map(project => (
@@ -681,9 +721,7 @@ function App() {
               </h2>
               <div>
                 <p>
-                  Este portfólio reúne projetos pessoais que atravessam desenvolvimento web, automação e inteligência artificial.
-                  A seleção mostra o problema, as decisões técnicas e o estágio real de cada trabalho — sem fingir que protótipos
-                  ou ferramentas privadas são produtos publicados.
+                  Este portfólio reúne projetos pessoais e contribuições colaborativas em desenvolvimento de software. A seleção apresenta o problema resolvido, as tecnologias utilizadas, as contribuições efetivas e o estágio de cada trabalho. Projetos privados são descritos sem publicar seus dados ou código-fonte.
                 </p>
                 <a className="text-link" href="https://github.com/ppalvesp" target="_blank" rel="noopener noreferrer">
                   Acompanhe no GitHub <span aria-hidden="true">↗</span>

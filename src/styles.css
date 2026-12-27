@@ -1038,3 +1038,54 @@ html.has-project-dialog { overflow: hidden; }
   opacity: 1;
   transform: translateY(0);
 }
+
+/* A technical contribution summary, not a simulated product screenshot. */
+.contribution-visual {
+  min-height: 0;
+  box-shadow: 0 22px 50px rgb(0 0 0 / 16%);
+  background: var(--bg);
+}
+.contribution-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.05rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--subtle);
+  font-family: var(--mono);
+  font-size: .65rem;
+}
+.contribution-caption span:first-child { color: var(--accent); }
+.contribution-flow { padding: 1.25rem; display: grid; gap: .75rem; }
+.contribution-layer {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  align-items: start;
+  gap: .8rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.layer-index { font-family: var(--mono); font-size: .72rem; color: var(--accent); padding-top: .3rem; }
+.contribution-layer h3 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; margin: 0 0 .28rem; }
+.contribution-layer p { color: var(--muted); font-size: .8rem; margin: 0; line-height: 1.55; }
+.contribution-proof { display: grid; grid-template-columns: .8fr 1.2fr; border-top: 1px solid var(--line); }
+.contribution-proof > div { padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: .4rem; }
+.contribution-proof > div + div { border-left: 1px solid var(--line); }
+.contribution-proof strong { color: var(--accent); font-family: var(--serif); font-size: clamp(1.55rem,3vw,2.2rem); font-weight: 400; line-height: 1.1; }
+.contribution-proof span { color: var(--muted); font-size: .75rem; line-height: 1.45; }
+.contribution-note { color: var(--subtle); font-size: .73rem; padding: .85rem 1.25rem; margin: 0; border-top: 1px solid var(--line); line-height: 1.55; }
+@media(max-width: 520px) {
+  .contribution-caption { padding: .8rem; font-size: .57rem; }
+  .contribution-flow { padding: .8rem; }
+  .contribution-layer { grid-template-columns: 1.4rem 1fr; gap: .55rem; padding: .8rem; }
+  .contribution-proof > div { padding: .8rem; }
+  .contribution-note { padding: .75rem; }
+}
+
+/* Make the project evidence easier to reach from the first screen. */
+.hero { min-height: 535px; padding-block: 3.5rem 5rem; }
+.hero-role { color: var(--fg); margin: 0 0 .7rem; font-size: clamp(1.05rem,2vw,1.25rem); font-weight: 600; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.7rem; }
+@media (min-width: 1450px) { .hero { min-height: 590px; } }
+@media (max-width: 680px) { .hero { min-height: 0; padding-block: 3.2rem 3.6rem; } .hero-art { display: none; } .hero-index { display: none; } }

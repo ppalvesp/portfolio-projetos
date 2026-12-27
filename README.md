@@ -1,8 +1,29 @@
 # Portfólio de projetos
 
-Seleção de projetos pessoais de desenvolvimento web, automação e inteligência artificial. Os projetos privados são apresentados apenas por descrições resumidas; código-fonte, credenciais e informações internas não são publicados aqui.
+Seleção de projetos pessoais e contribuições colaborativas em desenvolvimento full-stack, backend, automação e inteligência artificial. Os projetos privados são apresentados apenas por descrições resumidas; código-fonte, credenciais e informações internas não são publicados aqui.
 
 ## Projetos
+
+### Guild Fortress Portal (destaque)
+**Tecnologias:** React, TypeScript, Python, APIs REST, MySQL, SQLite (testes), Discord OAuth2, Git e testes automatizados.
+
+Contribuição full-stack para uma plataforma de gestão de comunidades. Desenvolvimento do portal do jogador e da staff, integração com o fluxo de autenticação Discord e gerenciamento de sessão. No backend existente, contribuições em fluxos de recrutamento, avaliação PvP, estágio probatório, cargos, mensagens de onboarding, serviços, rotas e migrações de banco de dados.
+
+**Autoria e evidências:** o backend original pertence ao mantenedor da plataforma; duas pull requests de código foram integradas à branch principal após revisão. As validações registradas incluem 210 testes de backend e 134 de frontend no primeiro PR, e 214 testes de backend e 134 de frontend no segundo. Repositórios privados: apenas descrição técnica, sem código ou dados internos.
+
+### Backend Cognitive Lab
+**Tecnologias:** Python, FastAPI, Next.js, TypeScript, SQLAlchemy, SQLite, JWT, RAG, MCP, Tauri e Rust.
+
+Aplicativo desktop de aprendizado ativo de engenharia backend com autenticação por e-mail e senha, persistência SQLite, tutor RAG e MCP, prática em Python e SQL e atualização assinada. Instalador Windows e código publicados.
+
+**Repositório público:** [backend-cognitive-lab](https://github.com/ppalvesp/backend-cognitive-lab).
+
+### Nubank → Notion Sync
+**Tecnologias:** Python, Notion API, CSV e testes de regressão.
+
+Automação que normaliza e importa CSVs de transações, categoriza dados, trata duplicidades e falhas parciais e permite reexecução segura. Sete testes de regressão aprovados com dados fictícios e respostas de API simuladas.
+
+**Status:** automação pessoal, código-fonte privado. Dados financeiros e credenciais não publicados.
 
 ### Calculadora de HP efetivo para Black Desert Online
 **Tecnologias:** React 18, TypeScript, Vite, Node.js, Go, Web Workers, Tesseract.js (OCR), jsPDF, Supabase (protótipo A+), Docker e Nginx.
@@ -47,9 +68,9 @@ Projeto de estudo com páginas de apresentação pessoal e currículo.
 **Repositório público:** [primeiro-projeto-em-html-css](https://github.com/ppalvesp/primeiro-projeto-em-html-css)
 
 ### Aim Log
-**Tecnologias:** JavaScript, React, Electron.
+**Tecnologias:** JavaScript, React, Electron, GitHub Actions.
 
-Aplicativo desktop para Windows que organiza treinos de mira, benchmarks guiados e histórico de resultados do KovaaK's. A distribuição pública contém os instaladores e metadados de atualização; o código-fonte permanece privado.
+Aplicativo desktop para Windows que organiza treinos de mira, benchmarks guiados e histórico de resultados do KovaaK's. A distribuição pública contém instaladores e metadados de atualização; o código-fonte permanece privado. Inclui testes automatizados de persistência e atualização e distribuição por GitHub Releases.
 
 **Repositório de distribuição:** [aim-progress-app](https://github.com/ppalvesp/aim-progress-app)
 
@@ -62,7 +83,7 @@ Projeto pessoal para agilizar a configuração inicial do computador e a instala
 
 ## Tecnologias e temas
 
-Python · JavaScript · TypeScript · React · Electron · Vite · Go · Node.js · Web Workers · HTML · CSS · SQLite · Docker · Nginx · Tesseract.js · jsPDF · Supabase · agentes de IA · APIs de modelos de IA · automação para Windows · bots para Discord · testes automatizados
+Python · JavaScript · TypeScript · React · Electron · Vite · Go · Node.js · Web Workers · HTML · CSS · SQLite · Docker · Nginx · Tesseract.js · jsPDF · Supabase · FastAPI · Next.js · MySQL · SQLAlchemy · JWT · Discord OAuth2 · Tauri · Rust · GitHub Actions · agentes de IA · APIs de modelos de IA · automação para Windows · bots para Discord · testes automatizados
 
 ## Perfil
 
@@ -76,7 +97,7 @@ O site deste portfólio usa React e Vite. A interface combina uma direção visu
 
 Na seção Sobre, os contatos de e-mail e telefone podem ser abertos pelo aplicativo correspondente do dispositivo.
 
-Use “Conhecer projeto” para abrir recursos, tecnologias e desafios. A janela pode ser fechada pelo botão “Fechar” ou pela tecla Esc. Os filtros Web, IA, Automação, Discord e Windows se aplicam à lista de outros projetos; a calculadora fica sempre em destaque. O menu indica a seção atual durante a rolagem.
+Use “Conhecer projeto” para abrir recursos, tecnologias e desafios. A janela pode ser fechada pelo botão “Fechar” ou pela tecla Esc. Os filtros Web, Backend, IA, Automação, Discord e Windows se aplicam à lista de outros projetos; o Guild Fortress fica sempre em destaque. O menu indica a seção atual durante a rolagem.
 
 Os detalhes incluem capturas da calculadora, da IDE e do otimizador, além de uma demonstração 3D da IDE com dados simulados. A animação não representa atividade real de agentes. As legendas identificam telas sem eventos ou sem backend, e projetos sem uma captura segura disponível mostram essa limitação.
 
