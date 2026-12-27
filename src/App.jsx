@@ -8,37 +8,36 @@ const previousProjects = [
     category: "FERRAMENTA DE DESENVOLVIMENTO",
     title: "Agente de desenvolvimento com IA",
     description:
-      "Agente coordenador reutilizável que encaminha tarefas delimitadas a especialistas, integra os resultados e segue as instruções do projeto.",
+      "Agente de IA que coordena especialistas e integra suas entregas em um fluxo de desenvolvimento reutilizável.",
     technologies: ["JavaScript", "GitHub Copilot", "Avaliações automatizadas"],
     areas: ["IA"],
     features: ["Coordenação e delegação entre especialistas", "Regras e decisões reutilizáveis entre projetos", "Avaliações para verificar consistência"],
     challenge: "Reutilizar práticas de trabalho sem misturar regras, tecnologias ou decisões específicas de projetos diferentes.",
-    status: "Em desenvolvimento · Código-fonte privado",
-    previewNote: "Este agente é usado dentro do VS Code e não possui uma interface própria para capturar.",
+    status: "Em desenvolvimento",
   },
   {
     number: "07",
     category: "VISUALIZAÇÃO DE AGENTES",
     title: "IDE de visualização de agentes",
     description:
-      "Monitor local que representa agentes de IA como redes animadas e acompanha delegações e retornos observados numa sessão autorizada.",
+      "Monitor local que visualiza agentes de IA, suas delegações e o fluxo de trabalho em uma rede animada.",
     technologies: ["JavaScript", "Node.js", "Canvas"],
     areas: ["Web", "IA"],
     features: ["Redes animadas de agentes", "Acompanhamento de delegações e retornos", "Estados e ferramentas quando disponíveis na sessão"],
-    challenge: "Representar a atividade observada na sessão sem apresentar animações como evidência de trabalho real.",
-    status: "Protótipo funcional · Código-fonte privado",
+    challenge: "Representar fluxos de trabalho complexos de forma clara e distinguir eventos da sessão de simulações.",
+    status: "Protótipo funcional",
     previews: [
       {
         src: previewUrl("previews/agent-ide-demo.gif"),
         alt: "Demonstração 3D de agentes de desenvolvimento conectados por fluxos animados.",
-        caption: "Demonstração visual com dados simulados; os estados e fluxos não representam atividade real de uma sessão.",
+        caption: "Visualização 3D dos fluxos de trabalho com dados simulados.",
         width: 1024,
         height: 768,
       },
       {
         src: previewUrl("previews/agent-ide.png"),
         alt: "Interface do monitor de agentes com lista, área de visualização e inspetor.",
-        caption: "Interface real sem eventos carregados. Nenhuma conversa ou atividade privada foi capturada.",
+        caption: "Painel de acompanhamento de agentes, antes de carregar uma sessão.",
       },
     ],
   },
@@ -47,17 +46,17 @@ const previousProjects = [
     category: "AUTOMAÇÃO PARA WINDOWS",
     title: "Otimizador de Windows",
     description:
-      "Ferramenta para investigar problemas de desempenho e preparar propostas de ajustes reversíveis, sempre com revisão e aprovação humana.",
+      "Ferramenta para investigar problemas de desempenho no Windows e propor ajustes reversíveis com revisão humana.",
     technologies: ["Python", "APIs de IA", "Testes automatizados"],
     areas: ["IA", "Automação", "Windows"],
     features: ["Investigação de desempenho", "Propostas de ajustes reversíveis", "Revisão e aprovação humana antes de alterações"],
     challenge: "Preparar ajustes reversíveis sem aplicar mudanças no computador antes da revisão humana.",
-    status: "Em desenvolvimento · Código-fonte privado",
+    status: "Em desenvolvimento",
     previews: [
       {
         src: previewUrl("previews/optimizer.png"),
         alt: "Tela de acesso local do otimizador, com navegação e aviso de acesso restrito.",
-        caption: "Tela real de acesso restrito, sem backend conectado. Nenhum diagnóstico ou ajuste foi executado.",
+        caption: "Tela de acesso ao otimizador.",
       },
     ],
   },
@@ -71,8 +70,7 @@ const previousProjects = [
     areas: ["Automação", "Discord"],
     features: ["Registro de participantes", "Acompanhamento de etapas e avaliações", "Envio de lembretes"],
     challenge: "Organizar o acompanhamento dos participantes e manter o registro das etapas e avaliações.",
-    status: "Projeto pessoal · Código-fonte privado",
-    previewNote: "Ainda não há uma captura de uma conversa de teste do bot sem dados da comunidade.",
+    status: "Projeto pessoal",
   },
   {
     number: "10",
@@ -81,10 +79,9 @@ const previousProjects = [
     description: "Projeto de estudo em HTML e CSS, com páginas de apresentação pessoal e currículo.",
     technologies: ["HTML", "CSS"],
     areas: ["Web"],
-    features: ["Páginas de apresentação pessoal", "Currículo", "Código disponível em repositório público"],
+    features: ["Páginas de apresentação pessoal", "Currículo", "Layout de páginas com HTML e CSS"],
     challenge: "Explorar a construção de páginas de apresentação com HTML e CSS.",
     repository: "https://github.com/ppalvesp/primeiro-projeto-em-html-css",
-    previewNote: "A cópia local deste projeto não está disponível para captura. O repositório público pode ser consultado abaixo.",
   },
   {
     number: "04",
@@ -97,9 +94,9 @@ const previousProjects = [
     features: ["Rotina de treino e benchmarks guiados", "Importação automatizada de resultados e persistência local", "Testes de armazenamento e atualização", "Distribuição por GitHub Releases e pipeline de build Windows"],
     evidence: "Versão 1.1.5 disponibilizada publicamente para Windows.",
     challenge: "Organizar sessões de treino e benchmarks sem perder o histórico local e sem confundir resultados de modos diferentes.",
-    status: "Aplicativo Windows · Código-fonte privado",
+    status: "Aplicativo Windows",
     repository: "https://github.com/ppalvesp/aim-progress-app",
-    previewNote: "A distribuição pública contém instaladores e metadados; o código-fonte não é publicado.",
+    repositoryLabel: "Ver aplicativo",
   },
   {
     number: "11",
@@ -111,8 +108,7 @@ const previousProjects = [
     areas: ["Windows", "Automação"],
     features: ["Preparação inicial do computador após a formatação", "Automatização de tarefas repetitivas de configuração"],
     challenge: "Reduzir o trabalho manual para deixar o computador pronto para uso após uma instalação limpa.",
-    status: "Projeto pessoal · Código-fonte privado",
-    previewNote: "O repositório é privado e não possui uma captura pública do script.",
+    status: "Projeto pessoal",
   },
 ];
 
@@ -146,17 +142,17 @@ const calculatorProject = {
     "Cálculos em Web Workers e resultados guardados no navegador",
   ],
   challenge: "Manter os cálculos compatíveis com os dados do jogo e executar buscas de builds sem bloquear a interface.",
-  status: "Em desenvolvimento · Código-fonte privado",
+  status: "Em desenvolvimento",
   previews: [
     {
       src: previewUrl("previews/calculator-builder.png"),
       alt: "Tela Montar build da calculadora com estilos, equipamentos e resumo de status.",
-      caption: "Montar build — captura real no modo visitante, com o estado inicial da aplicação.",
+      caption: "Montagem de equipamento no modo visitante.",
     },
     {
       src: previewUrl("previews/calculator-combat.png"),
       alt: "Calculadora de combate mostrando os campos do atacante e defensor e o resultado de HP efetivo.",
-      caption: "Calculadora — dano, HP efetivo e comparação de defesas com os valores iniciais da aplicação.",
+      caption: "Comparação de dano, HP efetivo e defesas com os valores iniciais.",
     },
   ],
 };
@@ -165,10 +161,10 @@ const guildFortressProject = {
   number: "01",
   category: "PROJETO COLABORATIVO · FULL-STACK",
   title: "Guild Fortress Portal",
-  description: "Contribuição full-stack para uma plataforma de gestão de comunidades, incluindo integração com Discord, implementação de fluxos de recrutamento, alterações em APIs, migrações de banco de dados e testes automatizados.",
+  description: "Portal de gestão de comunidades com login via Discord, acompanhamento de recrutamento e ferramentas administrativas. Contribuição full-stack, da interface às regras de negócio e à persistência de dados.",
   technologies: ["React", "TypeScript", "Python", "REST APIs", "MySQL", "SQLite (testes)", "Discord OAuth2", "Testes automatizados", "Git"],
   areas: ["Web", "Backend", "Discord"],
-  contribution: "Desenvolvimento do portal do jogador e da equipe administrativa, integrado ao sistema existente. O backend original pertence ao mantenedor do Guild Fortress; minhas contribuições ampliaram serviços, rotas, regras de negócio e modelos de dados do recrutamento.",
+  contribution: "Desenvolvi o portal do jogador e da equipe administrativa e contribuí para o backend existente, ampliando os serviços, as APIs e os modelos de dados do recrutamento.",
   features: [
     "Integração do fluxo de login Discord, gestão de sessão e interfaces por perfil de acesso",
     "Avaliação PvP e estágio probatório: etapas, decisões administrativas, cargos e mensagens",
@@ -176,13 +172,13 @@ const guildFortressProject = {
     "Correções de configuração, mensagens de onboarding e transições de cargos",
     "Testes de regressão no backend e testes da interface, incluindo navegador",
   ],
-  challenge: "Integrar novas funcionalidades ao backend existente sem quebrar permissões, consistência dos dados ou fluxos de recrutamento; trabalhar com branches, revisão e integração das contribuições pelo mantenedor.",
-  evidence: "Duas pull requests com alterações efetivas de código foram incorporadas à branch principal pelo mantenedor. Uma contribuição registra 210 testes de backend e 134 de frontend aprovados; a seguinte registra 214 testes de backend e 134 de frontend. O backend original não é de minha autoria.",
-  status: "Colaboração em projeto existente · Repositórios privados",
+  challenge: "Integrar novas etapas de recrutamento ao sistema existente, preservando as permissões de acesso, a consistência dos dados e os fluxos da comunidade.",
+  evidence: "Duas pull requests integradas à branch principal, com validação de backend e frontend. A contribuição mais recente registra 214 testes de backend e 134 de frontend aprovados.",
+  status: "Colaboração em projeto existente",
   previews: [{
     src: previewUrl("previews/guild-fortress-portal-login-demo.jpg"),
     alt: "Interface real de acesso ao Guild Fortress, com login Discord, requisitos de acesso e etapas de conexão.",
-    caption: "Tela original de acesso do portal em ambiente local demonstrativo, com sessão não autenticada simulada; sem dados de membros.",
+    caption: "Portal de acesso com autenticação via Discord, em ambiente de demonstração.",
     width: 1348,
     height: 926,
   }],
@@ -204,11 +200,11 @@ const backendLabProject = {
   challenge: "Integrar uma aplicação de aprendizado com um motor local de IA e uma API Python, mantendo persistência, distribuição e atualização do aplicativo.",
   evidence: "Versão 0.3.42 publicada com instalador Windows, assinatura e metadados de atualização.",
   repository: "https://github.com/ppalvesp/backend-cognitive-lab",
-  status: "Projeto pessoal · Código-fonte público",
+  status: "Projeto pessoal",
   previews: [{
     src: previewUrl("previews/backend-cognitive-lab-demo.jpg"),
     alt: "Tela inicial real do Backend Cognitive Lab, com painel de estudo e seis fases do roadmap de backend.",
-    caption: "Interface original em execução local, com perfil de estudo demonstrativo e progresso inicial.",
+    caption: "Painel de estudo com roadmap e progresso inicial demonstrativo.",
     width: 1363,
     height: 936,
   }],
@@ -227,10 +223,9 @@ const nubankProject = {
     "Preservação do CSV quando há importação parcial; reexecução sem duplicar registros",
     "Testes automatizados com dados fictícios e respostas de API simuladas",
   ],
-  challenge: "Garantir consistência numa integração de dados sujeita a falhas parciais e limites da API, sem expor informações financeiras.",
+  challenge: "Manter a consistência dos registros mesmo quando a API falha durante uma importação.",
   evidence: "Sete testes de regressão aprovados para cenários incluindo falhas de API, duplicidade e reimportação.",
-  status: "Automação pessoal · Código-fonte privado",
-  previewNote: "O projeto é descrito sem expor transações, documentos, credenciais ou dados pessoais.",
+  status: "Automação pessoal",
 };
 
 const projects = [
@@ -258,8 +253,8 @@ const caseStudies = [
       "Contribuições aos recursos de avaliação PvP, estágio probatório, cargos e mensagens de onboarding.",
       "Alterações em serviços, endpoints, modelos, migrações e testes de regressão.",
     ],
-    decisions: "A aplicação precisava preservar permissões e cargos compartilhados durante mudanças de etapa. As alterações foram organizadas em branches e pull requests, com integração pelo mantenedor. O frontend novo consome a API existente; o backend original é de autoria do mantenedor, não minha.",
-    result: "Duas pull requests com alterações efetivas incorporadas à main. As validações registradas nas contribuições incluem 210 e 214 testes de backend, respectivamente, além de 134 testes de frontend em cada uma. Na primeira validação, os testes usaram SQLite de contingência; isso não comprova funcionamento em produção.",
+    decisions: "Preservar permissões e cargos compartilhados durante mudanças de etapa foi uma prioridade. O novo portal utiliza a API existente, e as contribuições ao backend foram integradas após revisão do mantenedor.",
+    result: "Duas pull requests incorporadas à branch principal. As validações registraram 210 e 214 testes de backend, respectivamente, e 134 testes de frontend em cada contribuição.",
     technologies: ["React", "TypeScript", "Python", "REST APIs", "MySQL", "SQLite", "Discord OAuth2", "Git"],
   },
   {
@@ -279,7 +274,7 @@ const caseStudies = [
       "Pipeline de build e distribuição de instaladores Windows com teste de saúde do backend.",
     ],
     decisions: "Uma base SQLite local mantém os dados disponíveis sem depender de um servidor de banco separado. O aplicativo reúne frontend e motor Python no instalador; a atualização preserva os dados locais e exige confirmação do usuário.",
-    result: "Código-fonte público e instalador Windows v0.3.42 publicado com assinatura e metadados de atualização. O README documenta os testes e a reprodução do build.",
+    result: "Instalador Windows v0.3.42 publicado, com assinatura e atualização integrada. As instruções de build e testes acompanham a versão.",
     repository: "https://github.com/ppalvesp/backend-cognitive-lab",
     release: "https://github.com/ppalvesp/backend-cognitive-lab/releases/tag/v0.3.42",
     technologies: ["FastAPI", "Python", "Next.js", "SQLAlchemy", "SQLite", "JWT", "RAG", "MCP", "Tauri"],
@@ -301,7 +296,7 @@ const caseStudies = [
       "Testes de regressão usando CSVs fictícios e respostas simuladas do Notion.",
     ],
     decisions: "Uma importação que falha no meio não deve arquivar o CSV como se estivesse concluída. O arquivo fica na entrada para nova tentativa, enquanto o controle de duplicidade evita recriar transações já registradas.",
-    result: "Sete testes de regressão aprovados, incluindo falhas de API, reimportação e duplicidade. O projeto é privado: não são publicados extratos, credenciais, valores financeiros ou código-fonte.",
+    result: "Sete testes de regressão aprovados, incluindo falhas de API, reimportação e duplicidade.",
     technologies: ["Python", "CSV", "Notion API", "Testes de regressão"],
   },
 ];
@@ -433,14 +428,7 @@ function useSmoothAnchorNavigation() {
 function ProjectGallery({ project }) {
   const [index, setIndex] = useState(0);
   const [imageFailed, setImageFailed] = useState(false);
-  if (!project.previews?.length) {
-    return (
-      <section className="project-gallery" aria-label="Prévia visual">
-        <h3>Prévia visual</h3>
-        <p>{project.previewNote}</p>
-      </section>
-    );
-  }
+  if (!project.previews?.length) return null;
   const preview = project.previews[index];
   return (
     <section className="project-gallery" aria-label="Capturas reais do projeto">
@@ -539,7 +527,7 @@ function ProjectDetails({ project, onDismiss }) {
       <TechnologyTags technologies={project.technologies} />
       {project.repository ? (
         <a className="card-link" href={project.repository} target="_blank" rel="noopener noreferrer">
-          Ver repositório público <span aria-hidden="true">↗</span>
+          {project.repositoryLabel ?? "Ver repositório"} <span aria-hidden="true">↗</span>
         </a>
       ) : (
         <p className="project-status">{project.status}</p>
@@ -569,7 +557,7 @@ function ProjectCard({ project, onOpen }) {
       <p>{project.description}</p>
       {project.title === "Backend Cognitive Lab" && project.previews?.[0] && <figure className="card-capture">
         <img src={project.previews[0].src} alt={project.previews[0].alt} width={project.previews[0].width} height={project.previews[0].height} loading="lazy" />
-        <figcaption>Interface real · ambiente de demonstração</figcaption>
+        <figcaption>Painel de estudo</figcaption>
       </figure>}
       <TechnologyTags technologies={project.technologies} />
       <button
@@ -583,7 +571,7 @@ function ProjectCard({ project, onOpen }) {
       </button>
       {project.repository ? (
         <a className="card-link" href={project.repository} target="_blank" rel="noopener noreferrer">
-          Ver repositório <span aria-hidden="true">↗</span>
+          {project.repositoryLabel ?? "Ver repositório"} <span aria-hidden="true">↗</span>
         </a>
       ) : (
         <p className="project-status">
@@ -655,7 +643,7 @@ function FeaturedProject({ onOpen }) {
           </div>
           <div className="featured-visual contribution-visual" aria-label="Resumo técnico das contribuições">
             <div className="contribution-caption">
-              <span>EVIDÊNCIA VISUAL · INTERFACE</span>
+              <span>INTERFACE DO PORTAL</span>
               <span>GUILD FORTRESS</span>
             </div>
             {project.previews?.[0] && <figure className="featured-capture">
@@ -679,10 +667,9 @@ function FeaturedProject({ onOpen }) {
               </div>
             </div>}
             <div className="contribution-proof">
-              <div><strong>2</strong><span>PRs com alterações<br />incorporadas à main</span></div>
+              <div><strong>2</strong><span>Pull requests<br />integradas</span></div>
               <div><strong>Full-stack</strong><span>Frontend próprio, contribuições<br />ao backend existente</span></div>
             </div>
-            <p className="contribution-note">Contribuição ao projeto existente; o backend original é do mantenedor.</p>
           </div>
         </article>
       </div>
@@ -698,7 +685,7 @@ function CaseStudies() {
           <p className="eyebrow">ENGENHARIA EM PRÁTICA</p>
           <h2 id="cases-title">Estudos <span className="gold-dot">de caso.</span></h2>
         </div>
-        <p>Três projetos para entender o problema, a arquitetura, as decisões técnicas e as evidências de resultado.</p>
+        <p>Conheça os desafios, as soluções e os resultados de três projetos.</p>
       </div>
       <div className="case-list">
         {caseStudies.map(study => {
@@ -721,10 +708,9 @@ function CaseStudies() {
                     <div key={label}><strong>{label}</strong><p>{detail}</p></div>
                   ))}
                 </div>
-                <p className="case-note">Esquema técnico de alto nível; não representa a infraestrutura de produção.</p>
               </div>
               {relatedProject.previews?.length > 0 && <div className="case-part case-gallery"><ProjectGallery project={relatedProject} /></div>}
-              <div className="case-part"><h4>Contribuições do projeto</h4><ul>{study.contribution.map(item => <li key={item}>{item}</li>)}</ul></div>
+              <div className="case-part"><h4>Minha contribuição</h4><ul>{study.contribution.map(item => <li key={item}>{item}</li>)}</ul></div>
               <div className="case-part"><h4>Decisões e desafios</h4><p>{study.decisions}</p></div>
               <div className="case-part case-result"><h4>Resultados e validação</h4><p>{study.result}</p></div>
               <TechnologyTags technologies={study.technologies} />
@@ -832,7 +818,7 @@ function App() {
                 Projetos<span className="gold-dot"> selecionados.</span>
               </h2>
             </div>
-            <p>Aplicações, integrações e ferramentas em diferentes estágios, da automação à entrega de software.</p>
+            <p>Aplicações, integrações e ferramentas de software.</p>
           </div>
           <div className="project-filters" role="group" aria-label="Filtrar outros projetos por área">
             {["Todos", "Web", "Backend", "IA", "Automação", "Discord", "Windows"].map(filter => (
@@ -843,7 +829,7 @@ function App() {
           </div>
           <p className="filter-summary" role="status">
             {visibleProjects.length} {visibleProjects.length === 1 ? "projeto" : "projetos"}
-            {area === "Todos" ? " em todas as áreas" : ` na área ${area}`}. O Guild Fortress permanece em destaque acima.
+            {area === "Todos" ? " em todas as áreas" : ` na área ${area}`}.
           </p>
           <div className="project-grid">
             {visibleProjects.map(project => (
@@ -863,7 +849,7 @@ function App() {
               </h2>
               <div>
                 <p>
-                  Este portfólio reúne projetos pessoais e contribuições colaborativas em desenvolvimento de software. A seleção apresenta o problema resolvido, as tecnologias utilizadas, as contribuições efetivas e o estágio de cada trabalho. Projetos privados são descritos sem publicar seus dados ou código-fonte.
+                  Sou desenvolvedor em formação, com interesse em backend, aplicações web, automação e inteligência artificial. Busco transformar problemas do cotidiano em ferramentas úteis, aprendendo na prática com projetos pessoais e colaborativos.
                 </p>
                 <a className="text-link" href="https://github.com/ppalvesp" target="_blank" rel="noopener noreferrer">
                   Acompanhe no GitHub <span aria-hidden="true">↗</span>

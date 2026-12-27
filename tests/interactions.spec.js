@@ -32,6 +32,7 @@ test("project details support keyboard, focus restoration and full calculator st
 test("filters select matching projects while preserving the Guild Fortress", async ({ page }) => {
   const grid = page.locator(".project-grid");
   await expect(grid.getByRole("article")).toHaveCount(10);
+  await expect(page.locator("main")).not.toContainText(/código-fonte (privado|público)|repositórios? privados?/i);
   for (const [area, count] of [["Web", 4], ["Backend", 3], ["IA", 4], ["Automação", 5], ["Discord", 1], ["Windows", 4], ["Todos", 10]]) {
     const filter = page.getByRole("button", { name: area, exact: true });
     await filter.click();
@@ -47,18 +48,20 @@ test("filters select matching projects while preserving the Guild Fortress", asy
   await expect(grid.getByRole("article")).toHaveCount(1);
 });
 
-test("new projects show verified summaries and public/private repository status", async ({ page }) => {
+test("project details present useful links and omit unavailable previews", async ({ page }) => {
   const grid = page.locator(".project-grid");
   await grid.getByRole("button", { name: "Conhecer projeto: Aim Log" }).click();
   const aimDialog = page.getByRole("dialog", { name: "Aim Log" });
   await expect(aimDialog.getByText("Electron", { exact: true })).toBeVisible();
-  await expect(aimDialog.getByRole("link", { name: "Ver repositório público" }))
+  await expect(aimDialog.getByRole("link", { name: "Ver aplicativo" }))
     .toHaveAttribute("href", "https://github.com/ppalvesp/aim-progress-app");
   await page.keyboard.press("Escape");
 
   await grid.getByRole("button", { name: "Conhecer projeto: Script de preparação pós-formatação" }).click();
   const scriptDialog = page.getByRole("dialog", { name: "Script de preparação pós-formatação" });
-  await expect(scriptDialog.getByText("Código-fonte privado")).toBeVisible();
+  await expect(scriptDialog.getByRole("heading", { name: "Prévia visual" })).toHaveCount(0);
+  await expect(scriptDialog.getByRole("link")).toHaveCount(0);
+  await expect(scriptDialog).not.toContainText(/código-fonte privado|repositório privado/i);
   await expect(scriptDialog.getByText("Automação", { exact: true })).toBeVisible();
 });
 
@@ -110,13 +113,13 @@ test("featured Guild Fortress describes collaboration and verified evidence with
   const section = page.locator("#projeto-principal");
   await expect(section.getByRole("heading", { name: /Guild Fortress/ })).toBeVisible();
   await expect(section.getByRole("img", {name:/Interface real de acesso ao Guild Fortress/})).toBeVisible();
-  await expect(section.getByText(/backend original é do mantenedor/)).toBeVisible();
+  await expect(section.getByText(/Frontend próprio/)).toBeVisible();
   await section.getByRole("button", { name: "Conhecer projeto: Guild Fortress Portal" }).click();
   const dialog = page.getByRole("dialog", { name: "Guild Fortress Portal" });
   await expect(dialog.getByRole("heading", { name: "Minha contribuição" })).toBeVisible();
-  await expect(dialog.getByText(/backend original pertence ao mantenedor/)).toBeVisible();
+  await expect(dialog.getByText(/contribuí para o backend existente/)).toBeVisible();
   await expect(dialog.getByText(/Duas pull requests/)).toBeVisible();
-  await expect(dialog.getByRole("link", { name: "Ver repositório público" })).toHaveCount(0);
+  await expect(dialog.getByRole("link", { name: "Ver repositório" })).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
 });
@@ -125,7 +128,7 @@ test("recent technical projects include verifiable evidence and keep private dat
   await page.getByRole("button", { name: "Conhecer projeto: Backend Cognitive Lab" }).click();
   const lab = page.getByRole("dialog");
   await expect(lab.getByText("JWT", { exact: true })).toBeVisible();
-  await expect(lab.getByRole("link", { name: "Ver repositório público" })).toHaveAttribute("href", "https://github.com/ppalvesp/backend-cognitive-lab");
+  await expect(lab.getByRole("link", { name: "Ver repositório" })).toHaveAttribute("href", "https://github.com/ppalvesp/backend-cognitive-lab");
   await page.keyboard.press("Escape");
   await expect(lab).toHaveCount(0);
   await page.getByRole("button", { name: "Conhecer projeto: Nubank → Notion Sync" }).click();
