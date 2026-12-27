@@ -1,6 +1,6 @@
 # Portfólio de projetos
 
-Seleção de projetos pessoais e contribuições colaborativas em desenvolvimento full-stack, backend, automação e inteligência artificial.
+Seleção de cinco projetos pessoais e contribuições colaborativas que demonstram desenvolvimento full-stack, autenticação, integração de APIs, persistência, automação e entrega de software.
 
 ## Projetos
 
@@ -14,7 +14,7 @@ Contribuição full-stack para uma plataforma de gestão de comunidades. Desenvo
 ### Backend Cognitive Lab
 **Tecnologias:** Python, FastAPI, Next.js, TypeScript, SQLAlchemy, SQLite, JWT, RAG, MCP, Tauri e Rust.
 
-Aplicativo desktop de aprendizado ativo de engenharia backend com autenticação por e-mail e senha, persistência SQLite, tutor RAG e MCP, prática em Python e SQL e atualização assinada. Instalador Windows com atualização assinada.
+Aplicativo desktop de aprendizado ativo de engenharia backend com autenticação por e-mail e senha, persistência SQLite, tutor RAG e MCP, prática em Python e SQL e distribuição do instalador Windows com atualização assinada.
 
 **Repositório público:** [backend-cognitive-lab](https://github.com/ppalvesp/backend-cognitive-lab).
 
@@ -32,41 +32,6 @@ Projeto pessoal para analisar builds de dano e sobrevivência em guerras de larg
 
 **Status:** em desenvolvimento.
 
-### Agente de IA para apoio ao desenvolvimento
-**Tecnologias:** JavaScript, GitHub Copilot, avaliações automatizadas.
-
-Agente coordenador reutilizável para apoiar tarefas de desenvolvimento em diferentes projetos. Delega atividades delimitadas a especialistas, integra os resultados seguindo as instruções de cada projeto e mantém regras reutilizáveis sem misturar decisões específicas de outros projetos.
-
-**Status:** em desenvolvimento.
-
-### IDE de visualização de agentes
-**Tecnologias:** JavaScript, Node.js, Canvas, GitHub Copilot.
-
-Monitor local que representa agentes de IA como redes animadas e mostra delegações e retornos observados em uma sessão autorizada. A interface também apresenta estados e, quando disponíveis, modelo de linguagem e ferramentas utilizadas.
-
-**Status:** protótipo funcional em desenvolvimento.
-
-### Otimizador de Windows
-**Tecnologias:** Python, APIs de modelos de IA, testes automatizados.
-
-Ferramenta em desenvolvimento para investigar problemas de desempenho no Windows e preparar propostas de ajustes reversíveis. Um agente de IA auxilia na pesquisa e no planejamento; a aplicação de alterações depende de revisão e aprovação humana.
-
-**Status:** em desenvolvimento.
-
-### Bot de acompanhamento para Discord
-**Tecnologias:** TypeScript, SQLite, Docker, Discord.
-
-Bot para apoiar a organização de um processo probatório em uma comunidade: registra participantes, acompanha etapas, permite documentar avaliações e envia lembretes.
-
-**Status:** projeto pessoal.
-
-### Portfólio pessoal
-**Tecnologias:** HTML, CSS.
-
-Projeto de estudo com páginas de apresentação pessoal e currículo.
-
-**Repositório público:** [primeiro-projeto-em-html-css](https://github.com/ppalvesp/primeiro-projeto-em-html-css)
-
 ### Aim Log
 **Tecnologias:** JavaScript, React, Electron, GitHub Actions.
 
@@ -74,16 +39,9 @@ Aplicativo desktop para Windows que organiza treinos de mira, benchmarks guiados
 
 **Repositório de distribuição:** [aim-progress-app](https://github.com/ppalvesp/aim-progress-app)
 
-### Script de preparação pós-formatação
-**Tecnologias:** Automação para Windows.
-
-Projeto pessoal para agilizar a configuração inicial do computador e a instalação de aplicativos depois de formatar o sistema.
-
-**Status:** projeto pessoal.
-
 ## Tecnologias e temas
 
-Python · JavaScript · TypeScript · React · Electron · Vite · Go · Node.js · Web Workers · HTML · CSS · SQLite · Docker · Nginx · Tesseract.js · jsPDF · Supabase · FastAPI · Next.js · MySQL · SQLAlchemy · JWT · Discord OAuth2 · Tauri · Rust · GitHub Actions · agentes de IA · APIs de modelos de IA · automação para Windows · bots para Discord · testes automatizados
+Python · JavaScript · TypeScript · React · Electron · Vite · Go · Node.js · Web Workers · HTML · CSS · SQLite · Docker · Nginx · Tesseract.js · jsPDF · Supabase · FastAPI · Next.js · MySQL · SQLAlchemy · JWT · Discord OAuth2 · Tauri · Rust · GitHub Actions · RAG · MCP · automação e integração de dados · testes automatizados
 
 ## Perfil
 
@@ -97,9 +55,9 @@ O site deste portfólio usa React e Vite. A interface combina uma direção visu
 
 Na seção Sobre, é possível acessar o e-mail profissional, o perfil do LinkedIn e baixar o currículo em PDF ou DOCX. O currículo segue uma estrutura de leitura por ATS (texto selecionável, uma coluna e seções convencionais).
 
-Use “Conhecer projeto” para abrir recursos, tecnologias e desafios. A janela pode ser fechada pelo botão “Fechar” ou pela tecla Esc. Os filtros Web, Backend, IA, Automação, Discord e Windows se aplicam à lista de outros projetos; o Guild Fortress fica sempre em destaque. O menu indica a seção atual durante a rolagem.
+Use “Conhecer projeto” para abrir recursos, tecnologias e desafios. A janela pode ser fechada pelo botão “Fechar” ou pela tecla Esc. A seleção apresenta o Guild Fortress em destaque e quatro projetos complementares. O menu indica a seção atual durante a rolagem.
 
-A seção Estudos de caso descreve problema, arquitetura, contribuição, decisões e validação de Guild Fortress, Backend Cognitive Lab e Nubank → Notion Sync. Os detalhes incluem capturas reais do Guild Fortress (sessão anônima simulada, sem dados de membros) e do Backend Cognitive Lab (perfil de estudo demonstrativo), da calculadora, da IDE e do otimizador, além de uma demonstração 3D da IDE com dados simulados. A animação não representa atividade real de agentes. As legendas identificam as demonstrações e os estados iniciais. Projetos sem imagens não exibem galeria.
+A seção Estudos de caso descreve problema, arquitetura, contribuição, decisões e validação de Guild Fortress, Backend Cognitive Lab e Nubank → Notion Sync. Os detalhes incluem capturas reais do Guild Fortress (sessão anônima simulada, sem dados de membros) e do Backend Cognitive Lab (perfil de estudo demonstrativo), e da calculadora. As legendas identificam as demonstrações e os estados iniciais. Projetos sem imagens não exibem galeria.
 
 Para atualizar as capturas automaticamente no Windows, use `npm run capture:previews`, com Chrome instalado, a calculadora local em `http://127.0.0.1:8180` e as pastas `agent-ide` e `otimizador-windows` ao lado deste repositório. A captura da calculadora usa um navegador novo no modo visitante; a IDE usa um arquivo temporário vazio e não lê conversas; o otimizador serve apenas a tela de acesso, sem iniciar seu backend nem alterar o PC. Revise as imagens antes de publicar.
 

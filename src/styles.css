@@ -406,16 +406,8 @@ h1 em,
   font-size: 0.92rem;
 }
 
-.project-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-bottom: 0;
-}
-
 .project-details-button,
 .dialog-close,
-.project-filters button,
 .gallery-controls button {
   min-height: 44px;
   padding: 0.55rem 0.85rem;
@@ -438,25 +430,16 @@ h1 em,
 
 .project-details-button:hover,
 .dialog-close:hover,
-.project-filters button:hover,
 .gallery-controls button:hover {
   border-color: var(--accent);
   background: var(--surface-raised);
 }
 
-.project-filters button[aria-pressed="true"],
 .gallery-controls button[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--bg);
   background: var(--accent);
   font-weight: 800;
-}
-
-.filter-summary {
-  margin: 0.85rem 0 1.5rem;
-  color: var(--subtle);
-  font-family: var(--mono);
-  font-size: 0.75rem;
 }
 
 .project-grid {
@@ -838,6 +821,6 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; 
   .project-dialog, .project-dialog.is-closing { transform: none; transition: none; }
   .project-dialog::backdrop { transition: none; }
   .text-link span, .work-index-arrow, .project-card, .project-details-button,
-  .primary-link, .dialog-close, .project-filters button, .gallery-controls button { transition: none; }
+  .primary-link, .dialog-close, .gallery-controls button { transition: none; }
   .text-link:hover span, .work-index li a:hover .work-index-arrow { transform: none; }
 }

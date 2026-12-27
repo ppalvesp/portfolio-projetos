@@ -29,23 +29,18 @@ test("project details support keyboard, focus restoration and full calculator st
   await expect(opener).toBeFocused();
 });
 
-test("filters select matching projects while preserving the Guild Fortress", async ({ page }) => {
+test("portfolio presents only five selected projects including the featured one", async ({ page }) => {
   const grid = page.locator(".project-grid");
-  await expect(grid.getByRole("article")).toHaveCount(10);
+  await expect(grid.getByRole("article")).toHaveCount(4);
+  await expect(grid.getByRole("heading", { level: 3 })).toHaveText([
+    "Backend Cognitive Lab", "Nubank → Notion Sync", "Aim Log", "Calculadora de HP efetivo",
+  ]);
+  await expect(page.locator("#projeto-principal").getByRole("heading", { name: /Guild Fortress/ })).toBeVisible();
   await expect(page.locator("main")).not.toContainText(/código-fonte (privado|público)|repositórios? privados?/i);
-  for (const [area, count] of [["Web", 4], ["Backend", 3], ["IA", 4], ["Automação", 5], ["Discord", 1], ["Windows", 4], ["Todos", 10]]) {
-    const filter = page.getByRole("button", { name: area, exact: true });
-    await filter.click();
-    await expect(filter).toHaveAttribute("aria-pressed", "true");
-    await expect(grid.getByRole("article")).toHaveCount(count);
-    await expect(page.getByRole("status")).toContainText(`${count} ${count === 1 ? "projeto" : "projetos"}`);
-    await expect(page.locator("#projeto-principal")).toHaveCount(1);
+  for (const title of ["Agente de desenvolvimento com IA", "IDE de visualização de agentes", "Otimizador de Windows", "Bot de acompanhamento", "Portfólio pessoal", "Script de preparação pós-formatação"]) {
+    await expect(page.getByRole("heading", { name: title, exact: true })).toHaveCount(0);
   }
-  await page.getByRole("button", { name: "Discord", exact: true }).click();
-  await page.getByRole("button", { name: "Conhecer projeto: Bot de acompanhamento", exact: true }).click();
-  await expect(page.getByRole("dialog").getByText("SQLite", { exact: true })).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(grid.getByRole("article")).toHaveCount(1);
+  await expect(page.getByRole("group", { name: "Filtrar outros projetos por área" })).toHaveCount(0);
 });
 
 test("project details present useful links and omit unavailable previews", async ({ page }) => {
@@ -56,13 +51,14 @@ test("project details present useful links and omit unavailable previews", async
   await expect(aimDialog.getByRole("link", { name: "Ver aplicativo" }))
     .toHaveAttribute("href", "https://github.com/ppalvesp/aim-progress-app");
   await page.keyboard.press("Escape");
+  await expect(aimDialog).toHaveCount(0);
 
-  await grid.getByRole("button", { name: "Conhecer projeto: Script de preparação pós-formatação" }).click();
-  const scriptDialog = page.getByRole("dialog", { name: "Script de preparação pós-formatação" });
-  await expect(scriptDialog.getByRole("heading", { name: "Prévia visual" })).toHaveCount(0);
-  await expect(scriptDialog.getByRole("link")).toHaveCount(0);
-  await expect(scriptDialog).not.toContainText(/código-fonte privado|repositório privado/i);
-  await expect(scriptDialog.getByText("Automação", { exact: true })).toBeVisible();
+  await grid.getByRole("button", { name: "Conhecer projeto: Nubank → Notion Sync" }).click();
+  const syncDialog = page.getByRole("dialog", { name: "Nubank → Notion Sync" });
+  await expect(syncDialog.getByRole("region", { name: "Capturas reais do projeto" })).toHaveCount(0);
+  await expect(syncDialog.getByRole("link")).toHaveCount(0);
+  await expect(syncDialog).not.toContainText(/código-fonte privado|repositório privado/i);
+  await expect(syncDialog.getByText("Notion API", { exact: true })).toBeVisible();
 });
 
 test("navigation follows scrolling and page fits the viewport", async ({ page }) => {
@@ -137,16 +133,16 @@ test("recent technical projects include verifiable evidence and keep private dat
   await expect(sync.getByRole("link")).toHaveCount(0);
 });
 
-test("agent IDE opens with its animated demo and retains the real interface capture", async ({ page }) => {
-  await page.getByRole("button", { name: "Conhecer projeto: IDE de visualização de agentes" }).click();
-  const gallery = page.getByRole("region", { name: "Capturas reais do projeto" });
-  const image = gallery.getByRole("img");
-  await expect(image).toHaveAttribute("src", "/previews/agent-ide-demo.gif");
-  await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth === 1024)).toBe(true);
-  await expect(gallery.locator("figcaption")).toContainText("dados simulados");
-  await gallery.getByRole("button", { name: "Captura 2" }).click();
-  await expect(image).toHaveAttribute("src", "/previews/agent-ide.png");
-  await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0)).toBe(true);
+test("each selected project communicates a distinct technical capability", async ({ page }) => {
+  const grid = page.locator(".project-grid");
+  for (const [title, description] of [
+    ["Backend Cognitive Lab", /autenticação de usuários/],
+    ["Nubank → Notion Sync", /prevenção de duplicidades e recuperação de falhas/],
+    ["Aim Log", /importação automatizada de resultados/],
+    ["Calculadora de HP efetivo", /processamento paralelo de cálculos/],
+  ]) {
+    await expect(grid.getByRole("article").filter({ has: page.getByRole("heading", { name: title, exact: true }) })).toContainText(description);
+  }
 });
 
 test("real screenshot gallery switches captures and serves valid images", async ({ page }) => {
@@ -188,18 +184,18 @@ test("explore link navigates with normal motion and changes the anchor", async (
   await expect(page).toHaveURL(/#projetos$/);
 });
 
-test("reduced motion removes scrolling and dialog transitions and defaults to a still image", async ({ page }) => {
+test("reduced motion removes scrolling and dialog transitions", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
   await page.getByRole("link", { name: /Explorar projetos/ }).click();
   await expect(page.locator("#projetos")).toBeFocused();
   await expect.poll(() => page.locator("#projetos").evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(200);
-  await page.getByRole("button", { name: "Conhecer projeto: IDE de visualização de agentes" }).click();
+  await page.getByRole("button", { name: "Conhecer projeto: Calculadora de HP efetivo" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toHaveCSS("transition-duration", "0s");
-  await expect(dialog.getByRole("img")).toHaveAttribute("src", "/previews/agent-ide.png");
-  await dialog.getByRole("button", { name: /Captura 1/ }).click();
-  await expect(dialog.getByRole("img")).toHaveAttribute("src", "/previews/agent-ide-demo.gif");
+  await expect(dialog.getByRole("img")).toHaveAttribute("src", "/previews/calculator-builder.png");
+  await dialog.getByRole("button", { name: "Captura 2" }).click();
+  await expect(dialog.getByRole("img")).toHaveAttribute("src", "/previews/calculator-combat.png");
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
 });

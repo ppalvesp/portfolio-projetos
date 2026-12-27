@@ -1,114 +1,19 @@
 export const previewUrl = path => `${import.meta.env.BASE_URL}${path}`;
 
-const previousProjects = [
-  {
-    number: "06",
-    category: "FERRAMENTA DE DESENVOLVIMENTO",
-    title: "Agente de desenvolvimento com IA",
-    description:
-      "Agente de IA que coordena especialistas e integra suas entregas em um fluxo de desenvolvimento reutilizável.",
-    technologies: ["JavaScript", "GitHub Copilot", "Avaliações automatizadas"],
-    areas: ["IA"],
-    features: ["Coordenação e delegação entre especialistas", "Regras e decisões reutilizáveis entre projetos", "Avaliações para verificar consistência"],
-    challenge: "Reutilizar práticas de trabalho sem misturar regras, tecnologias ou decisões específicas de projetos diferentes.",
-    status: "Em desenvolvimento",
-  },
-  {
-    number: "07",
-    category: "VISUALIZAÇÃO DE AGENTES",
-    title: "IDE de visualização de agentes",
-    description:
-      "Monitor local que visualiza agentes de IA, suas delegações e o fluxo de trabalho em uma rede animada.",
-    technologies: ["JavaScript", "Node.js", "Canvas"],
-    areas: ["Web", "IA"],
-    features: ["Redes animadas de agentes", "Acompanhamento de delegações e retornos", "Estados e ferramentas quando disponíveis na sessão"],
-    challenge: "Representar fluxos de trabalho complexos de forma clara e distinguir eventos da sessão de simulações.",
-    status: "Protótipo funcional",
-    previews: [
-      {
-        src: previewUrl("previews/agent-ide-demo.gif"),
-        alt: "Demonstração 3D de agentes de desenvolvimento conectados por fluxos animados.",
-        caption: "Visualização 3D dos fluxos de trabalho com dados simulados.",
-        width: 1024,
-        height: 768,
-      },
-      {
-        src: previewUrl("previews/agent-ide.png"),
-        alt: "Interface do monitor de agentes com lista, área de visualização e inspetor.",
-        caption: "Painel de acompanhamento de agentes, antes de carregar uma sessão.",
-      },
-    ],
-  },
-  {
-    number: "08",
-    category: "AUTOMAÇÃO PARA WINDOWS",
-    title: "Otimizador de Windows",
-    description:
-      "Ferramenta para investigar problemas de desempenho no Windows e propor ajustes reversíveis com revisão humana.",
-    technologies: ["Python", "APIs de IA", "Testes automatizados"],
-    areas: ["IA", "Automação", "Windows"],
-    features: ["Investigação de desempenho", "Propostas de ajustes reversíveis", "Revisão e aprovação humana antes de alterações"],
-    challenge: "Preparar ajustes reversíveis sem aplicar mudanças no computador antes da revisão humana.",
-    status: "Em desenvolvimento",
-    previews: [
-      {
-        src: previewUrl("previews/optimizer.png"),
-        alt: "Tela de acesso local do otimizador, com navegação e aviso de acesso restrito.",
-        caption: "Tela de acesso ao otimizador.",
-      },
-    ],
-  },
-  {
-    number: "09",
-    category: "COMUNIDADE · DISCORD",
-    title: "Bot de acompanhamento",
-    description:
-      "Bot que ajuda a organizar um processo probatório: registra participantes, acompanha etapas, documenta avaliações e envia lembretes.",
-    technologies: ["TypeScript", "SQLite", "Docker"],
-    areas: ["Automação", "Discord"],
-    features: ["Registro de participantes", "Acompanhamento de etapas e avaliações", "Envio de lembretes"],
-    challenge: "Organizar o acompanhamento dos participantes e manter o registro das etapas e avaliações.",
-    status: "Projeto pessoal",
-  },
-  {
-    number: "10",
-    category: "PRIMEIROS PASSOS NA WEB",
-    title: "Portfólio pessoal",
-    description: "Projeto de estudo em HTML e CSS, com páginas de apresentação pessoal e currículo.",
-    technologies: ["HTML", "CSS"],
-    areas: ["Web"],
-    features: ["Páginas de apresentação pessoal", "Currículo", "Layout de páginas com HTML e CSS"],
-    challenge: "Explorar a construção de páginas de apresentação com HTML e CSS.",
-    repository: "https://github.com/ppalvesp/primeiro-projeto-em-html-css",
-  },
-  {
-    number: "04",
-    category: "APP WINDOWS · TREINO DE MIRA",
-    title: "Aim Log",
-    description:
-      "Aplicativo desktop para organizar treinos de mira, acompanhar benchmarks e consultar a evolução das habilidades no KovaaK's.",
-    technologies: ["JavaScript", "React", "Electron", "GitHub Actions"],
-    areas: ["Windows", "Automação"],
-    features: ["Rotina de treino e benchmarks guiados", "Importação automatizada de resultados e persistência local", "Testes de armazenamento e atualização", "Distribuição por GitHub Releases e pipeline de build Windows"],
-    evidence: "Versão 1.1.5 disponibilizada publicamente para Windows.",
-    challenge: "Organizar sessões de treino e benchmarks sem perder o histórico local e sem confundir resultados de modos diferentes.",
-    status: "Aplicativo Windows",
-    repository: "https://github.com/ppalvesp/aim-progress-app",
-    repositoryLabel: "Ver aplicativo",
-  },
-  {
-    number: "11",
-    category: "AUTOMAÇÃO · PREPARAÇÃO DO WINDOWS",
-    title: "Script de preparação pós-formatação",
-    description:
-      "Projeto para agilizar a configuração do computador e a instalação de aplicativos depois de formatar o Windows.",
-    technologies: ["Windows", "Automação"],
-    areas: ["Windows", "Automação"],
-    features: ["Preparação inicial do computador após a formatação", "Automatização de tarefas repetitivas de configuração"],
-    challenge: "Reduzir o trabalho manual para deixar o computador pronto para uso após uma instalação limpa.",
-    status: "Projeto pessoal",
-  },
-];
+const aimLogProject = {
+  number: "04",
+  category: "APLICATIVO DESKTOP · MÉTRICAS E HISTÓRICO",
+  title: "Aim Log",
+  description:
+    "Aplicativo desktop de acompanhamento de desempenho no KovaaK's, com importação automatizada de resultados, histórico de métricas e rotina de avaliação.",
+  technologies: ["JavaScript", "React", "Electron", "GitHub Actions"],
+  features: ["Rotina de treino e benchmarks guiados", "Importação automatizada de resultados e persistência local", "Testes de armazenamento e atualização", "Distribuição por GitHub Releases e pipeline de build Windows"],
+  evidence: "Versão 1.1.5 disponibilizada publicamente para Windows.",
+  challenge: "Organizar sessões de treino e benchmarks sem perder o histórico local e sem confundir resultados de modos diferentes.",
+  status: "Aplicativo Windows",
+  repository: "https://github.com/ppalvesp/aim-progress-app",
+  repositoryLabel: "Ver aplicativo",
+};
 
 const calculatorTechnologies = [
   "React 18",
@@ -126,10 +31,9 @@ const calculatorTechnologies = [
 
 const calculatorProject = {
   number: "05",
-  areas: ["Web", "Backend"],
   title: "Calculadora de HP efetivo",
-  category: "BLACK DESERT ONLINE · PvP",
-  description: "Análise de dano, sobrevivência e melhorias de equipamento para guerras de larga escala em Black Desert Online.",
+  category: "APLICAÇÃO WEB · SIMULAÇÃO E ANÁLISE",
+  description: "Aplicação de simulação para Black Desert Online, com análise de dano e sobrevivência, processamento paralelo de cálculos, leitura de imagens por OCR e geração de relatórios em PDF.",
   technologies: calculatorTechnologies,
   features: [
     "Montagem de equipamento, cristais, consumíveis e buffs",
@@ -159,9 +63,9 @@ export const guildFortressProject = {
   number: "01",
   category: "PROJETO COLABORATIVO · FULL-STACK",
   title: "Guild Fortress Portal",
-  description: "Portal de gestão de comunidades com login via Discord, acompanhamento de recrutamento e ferramentas administrativas. Contribuição full-stack, da interface às regras de negócio e à persistência de dados.",
+  description: "Portal de gestão de comunidades com autenticação via Discord, controle de acesso por perfil e fluxos de recrutamento. Contribuição full-stack, da interface às regras de negócio e à persistência de dados.",
   technologies: ["React", "TypeScript", "Python", "REST APIs", "MySQL", "SQLite (testes)", "Discord OAuth2", "Testes automatizados", "Git"],
-  areas: ["Web", "Backend", "Discord"],
+
   contribution: "Desenvolvi o portal do jogador e da equipe administrativa e contribuí para o backend existente, ampliando os serviços, as APIs e os modelos de dados do recrutamento.",
   features: [
     "Integração do fluxo de login Discord, gestão de sessão e interfaces por perfil de acesso",
@@ -186,9 +90,8 @@ export const backendLabProject = {
   number: "02",
   category: "APLICATIVO DESKTOP · BACKEND / IA",
   title: "Backend Cognitive Lab",
-  description: "Aplicativo para estudar engenharia backend com aprendizagem ativa, tutor de IA, prática em Python e SQL e revisão espaçada.",
+  description: "Plataforma de aprendizagem de engenharia backend com autenticação de usuários, tutor de IA, exercícios em Python e SQL e acompanhamento de progresso.",
   technologies: ["Python", "FastAPI", "Next.js", "TypeScript", "SQLAlchemy", "SQLite", "JWT", "RAG", "MCP", "Tauri / Rust"],
-  areas: ["Web", "Backend", "IA", "Windows"],
   features: [
     "API FastAPI com cadastro e login por e-mail e senha, JWT e persistência de dados",
     "Banco SQLite embarcado, modelos de dados e migrações",
@@ -212,9 +115,8 @@ export const nubankProject = {
   number: "03",
   category: "AUTOMAÇÃO · INTEGRAÇÃO DE DADOS",
   title: "Nubank → Notion Sync",
-  description: "Automação em Python que importa CSVs de transações para o Notion, conciliando registros, categorizando despesas e evitando lançamentos duplicados.",
+  description: "Integração de dados em Python que automatiza o registro de transações no Notion, com importação de CSV, categorização, prevenção de duplicidades e recuperação de falhas.",
   technologies: ["Python", "Notion API", "CSV", "Testes de regressão"],
-  areas: ["Backend", "Automação"],
   features: [
     "Normalização de dados de fatura e extrato, regras de categorização e deduplicação",
     "Simulação prévia da importação e retentativas em falhas de API",
@@ -229,9 +131,8 @@ export const nubankProject = {
 export const projects = [
   backendLabProject,
   nubankProject,
-  previousProjects.find(project => project.title === "Aim Log"),
+  aimLogProject,
   calculatorProject,
-  ...previousProjects.filter(project => project.title !== "Aim Log"),
 ];
 
 export const caseStudies = [

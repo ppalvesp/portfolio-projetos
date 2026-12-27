@@ -6,12 +6,10 @@ import { CaseStudies, FeaturedProject } from "./components/Showcase.jsx";
 import { WorkIndex } from "./components/WorkIndex.jsx";
 
 function App() {
-  const [area, setArea] = useState("Todos");
   const [selectedProject, setSelectedProject] = useState(null);
   const openerRef = useRef(null);
   const activeSection = useActiveSection();
   useAnchorNavigation();
-  const visibleProjects = projects.filter(project => area === "Todos" || project.areas.includes(area));
 
   function openProject(project, opener) {
     openerRef.current = opener;
@@ -67,7 +65,7 @@ function App() {
             </h1>
             <p className="hero-role">Desenvolvimento de software · Em formação</p>
             <p className="hero-description">
-              Projetos pessoais e contribuições colaborativas em desenvolvimento web, backend, APIs, bancos de dados, automação e inteligência artificial, com foco em resolver problemas reais.
+              Desenvolvimento web e backend, integração de APIs e bancos de dados, automação de processos e soluções com inteligência artificial. Projetos pessoais e contribuições colaborativas com resultados verificáveis.
             </p>
             <div className="hero-actions">
               <a className="primary-link" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
@@ -89,21 +87,10 @@ function App() {
                 Projetos<span className="gold-dot"> selecionados.</span>
               </h2>
             </div>
-            <p>Aplicações, integrações e ferramentas de software.</p>
+            <p>Aplicações que demonstram desenvolvimento, integração de dados e entrega de software.</p>
           </div>
-          <div className="project-filters" role="group" aria-label="Filtrar outros projetos por área">
-            {["Todos", "Web", "Backend", "IA", "Automação", "Discord", "Windows"].map(filter => (
-              <button key={filter} type="button" aria-pressed={area === filter} onClick={() => setArea(filter)}>
-                {filter}
-              </button>
-            ))}
-          </div>
-          <p className="filter-summary" role="status">
-            {visibleProjects.length} {visibleProjects.length === 1 ? "projeto" : "projetos"}
-            {area === "Todos" ? " em todas as áreas" : ` na área ${area}`}.
-          </p>
           <div className="project-grid">
-            {visibleProjects.map(project => (
+            {projects.map(project => (
               <ProjectCard key={project.number} project={project} onOpen={openProject} />
             ))}
           </div>
