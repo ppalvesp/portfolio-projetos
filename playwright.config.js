@@ -6,7 +6,7 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:4174",
     channel: "chrome",
-    reducedMotion: "reduce",
+    reducedMotion: "no-preference",
   },
   webServer: {
     command: "npm run dev -- --host 127.0.0.1 --port 4174 --strictPort",

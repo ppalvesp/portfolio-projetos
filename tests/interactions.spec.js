@@ -11,7 +11,7 @@ test("project details support keyboard, focus restoration and full calculator st
   const dialog = page.getByRole("dialog", { name: "Calculadora de HP efetivo" });
   await expect(dialog).toBeVisible();
   await expect(dialog).toHaveClass(/is-visible/);
-  expect(await dialog.evaluate(element => getComputedStyle(element).transitionDuration)).toContain("0.24s");
+  expect(await dialog.evaluate(element => getComputedStyle(element).transitionDuration)).toContain("0.18s");
   await expect(dialog.getByRole("button", { name: "Fechar" })).toBeFocused();
   await expect(dialog.getByText("Web Workers", { exact: true })).toBeVisible();
   await expect(dialog.getByText("Supabase · protótipo A+", { exact: true })).toBeVisible();
@@ -168,18 +168,38 @@ test("real screenshot gallery switches captures and serves valid images", async 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("explore link stays smooth when reduced motion is requested", async ({ page }) => {
+test("portfolio index opens the relevant case study", async ({ page }) => {
+  const index = page.getByRole("complementary", { name: "Seleção de trabalhos" });
+  await expect(index).toBeVisible();
+  await index.getByRole("link", { name: /Backend Cognitive Lab/ }).click();
+  const study = page.locator("#caso-backend-cognitive-lab");
+  await expect(study).toHaveAttribute("open", "");
+  await expect(study.getByRole("heading", { name: "Resultados e validação" })).toBeVisible();
+  await expect(study.locator("summary")).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("explore link navigates with normal motion and changes the anchor", async ({ page }) => {
   await expect(page.locator("html")).toHaveCSS("scroll-behavior", "smooth");
-  await page.evaluate(() => {
-    window.portfolioScrollSamples = [];
-    window.addEventListener("scroll", () => window.portfolioScrollSamples.push(window.scrollY), { passive: true });
-  });
   const projectsSection = page.locator("#projetos");
-  await expect(projectsSection).not.toHaveClass(/is-visible/);
   await page.getByRole("link", { name: /Explorar projetos/ }).click();
-  await expect(projectsSection).toHaveClass(/is-visible/);
-  await expect.poll(() => page.evaluate(() => new Set(window.portfolioScrollSamples).size)).toBeGreaterThan(3);
-  const sectionTop = await projectsSection.evaluate(element => element.getBoundingClientRect().top);
-  const viewportHeight = await page.evaluate(() => window.innerHeight);
-  expect(sectionTop).toBeLessThan(viewportHeight);
+  await expect(projectsSection).toBeFocused();
+  await expect.poll(() => projectsSection.evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(200);
+  await expect(page).toHaveURL(/#projetos$/);
+});
+
+test("reduced motion removes scrolling and dialog transitions and defaults to a still image", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+  await page.getByRole("link", { name: /Explorar projetos/ }).click();
+  await expect(page.locator("#projetos")).toBeFocused();
+  await expect.poll(() => page.locator("#projetos").evaluate(el => el.getBoundingClientRect().top)).toBeLessThan(200);
+  await page.getByRole("button", { name: "Conhecer projeto: IDE de visualização de agentes" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toHaveCSS("transition-duration", "0s");
+  await expect(dialog.getByRole("img")).toHaveAttribute("src", "/previews/agent-ide.png");
+  await dialog.getByRole("button", { name: /Captura 1/ }).click();
+  await expect(dialog.getByRole("img")).toHaveAttribute("src", "/previews/agent-ide-demo.gif");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
 });

@@ -103,11 +103,11 @@ A seção Estudos de caso descreve problema, arquitetura, contribuição, decis�
 
 Para atualizar as capturas automaticamente no Windows, use `npm run capture:previews`, com Chrome instalado, a calculadora local em `http://127.0.0.1:8180` e as pastas `agent-ide` e `otimizador-windows` ao lado deste repositório. A captura da calculadora usa um navegador novo no modo visitante; a IDE usa um arquivo temporário vazio e não lê conversas; o otimizador serve apenas a tela de acesso, sem iniciar seu backend nem alterar o PC. Revise as imagens antes de publicar.
 
-`npm test` verifica as interações no desktop e no celular usando Playwright com Google Chrome instalado. O servidor temporário dos testes usa a porta 4174, sem alterar o site no Docker.
+`npm run lint` verifica as regras de JavaScript, React Hooks e o limite de 350 linhas por módulo de código. `npm test` verifica as interações no desktop e no celular usando Playwright com Google Chrome instalado. O servidor temporário dos testes usa a porta 4174, sem alterar o site no Docker.
 
 ## GitHub Pages
 
-O site é publicado em `https://ppalvesp.github.io/portfolio-projetos/`. Pushes para `main` acionam o workflow de publicação em `.github/workflows/deploy-pages.yml`.
+O site é publicado em `https://ppalvesp.github.io/portfolio-projetos/`. Pushes para `main` acionam lint, testes de navegador, build e o workflow de publicação em `.github/workflows/deploy-pages.yml`.
 
 Para reproduzir o build de produção localmente no Windows, execute:
 
