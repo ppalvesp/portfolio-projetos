@@ -179,7 +179,13 @@ const guildFortressProject = {
   challenge: "Integrar novas funcionalidades ao backend existente sem quebrar permissões, consistência dos dados ou fluxos de recrutamento; trabalhar com branches, revisão e integração das contribuições pelo mantenedor.",
   evidence: "Duas pull requests com alterações efetivas de código foram incorporadas à branch principal pelo mantenedor. Uma contribuição registra 210 testes de backend e 134 de frontend aprovados; a seguinte registra 214 testes de backend e 134 de frontend. O backend original não é de minha autoria.",
   status: "Colaboração em projeto existente · Repositórios privados",
-  previewNote: "Descrição técnica da contribuição. Capturas e código do projeto privado não são publicados.",
+  previews: [{
+    src: previewUrl("previews/guild-fortress-portal-login-demo.jpg"),
+    alt: "Interface real de acesso ao Guild Fortress, com login Discord, requisitos de acesso e etapas de conexão.",
+    caption: "Tela original de acesso do portal em ambiente local demonstrativo, com sessão não autenticada simulada; sem dados de membros.",
+    width: 1348,
+    height: 926,
+  }],
 };
 
 const backendLabProject = {
@@ -199,7 +205,13 @@ const backendLabProject = {
   evidence: "Versão 0.3.42 publicada com instalador Windows, assinatura e metadados de atualização.",
   repository: "https://github.com/ppalvesp/backend-cognitive-lab",
   status: "Projeto pessoal · Código-fonte público",
-  previewNote: "O repositório público inclui documentação, código e instaladores; nenhuma captura ilustrativa é apresentada como tela real.",
+  previews: [{
+    src: previewUrl("previews/backend-cognitive-lab-demo.jpg"),
+    alt: "Tela inicial real do Backend Cognitive Lab, com painel de estudo e seis fases do roadmap de backend.",
+    caption: "Interface original em execução local, com perfil de estudo demonstrativo e progresso inicial.",
+    width: 1363,
+    height: 936,
+  }],
 };
 
 const nubankProject = {
@@ -229,8 +241,74 @@ const projects = [
   ...previousProjects.filter(project => project.title !== "Aim Log"),
 ];
 
+const caseStudies = [
+  {
+    id: "guild-fortress",
+    eyebrow: "01 · SISTEMA COLABORATIVO",
+    title: "Guild Fortress Portal",
+    focus: "Autenticação, autorização e regras de negócio em uma aplicação existente.",
+    problem: "O recrutamento de jogadores exigia acompanhamento de etapas, avaliações e decisões da equipe. O portal precisava organizar essas informações e aproveitar as permissões e serviços já existentes no Guild Fortress.",
+    architecture: [
+      ["Interface", "Portal web em React e TypeScript, com área do jogador e da equipe administrativa."],
+      ["Integração", "Login via Discord no backend existente; o frontend consulta a sessão e as permissões por API."],
+      ["Backend e dados", "Serviços Python, rotas de recrutamento, modelos e migrações SQL para acompanhar o fluxo."],
+    ],
+    contribution: [
+      "Desenvolvimento do frontend integrado e representação dos estados de sessão e acesso.",
+      "Contribuições aos recursos de avaliação PvP, estágio probatório, cargos e mensagens de onboarding.",
+      "Alterações em serviços, endpoints, modelos, migrações e testes de regressão.",
+    ],
+    decisions: "A aplicação precisava preservar permissões e cargos compartilhados durante mudanças de etapa. As alterações foram organizadas em branches e pull requests, com integração pelo mantenedor. O frontend novo consome a API existente; o backend original é de autoria do mantenedor, não minha.",
+    result: "Duas pull requests com alterações efetivas incorporadas à main. As validações registradas nas contribuições incluem 210 e 214 testes de backend, respectivamente, além de 134 testes de frontend em cada uma. Na primeira validação, os testes usaram SQLite de contingência; isso não comprova funcionamento em produção.",
+    technologies: ["React", "TypeScript", "Python", "REST APIs", "MySQL", "SQLite", "Discord OAuth2", "Git"],
+  },
+  {
+    id: "backend-cognitive-lab",
+    eyebrow: "02 · APLICAÇÃO BACKEND",
+    title: "Backend Cognitive Lab",
+    focus: "Integração de uma interface de aprendizado, um backend local e distribuição desktop.",
+    problem: "Transformar o estudo de backend em uma experiência prática e organizada: exercícios, revisão espaçada, progresso e um tutor que usa material de referência.",
+    architecture: [
+      ["Interface", "Next.js e TypeScript exportados para execução no desktop com Tauri."],
+      ["API", "FastAPI e serviços Python para autenticação, estudo, recuperação de contexto e tutoria."],
+      ["Persistência e entrega", "SQLAlchemy e SQLite embarcado; empacotamento Windows com Tauri/Rust e atualizações assinadas."],
+    ],
+    contribution: [
+      "Aplicação com cadastro e login por e-mail e senha, uso de JWT e persistência de progresso.",
+      "Fluxos de treino em Python e SQL, revisão espaçada, tutor RAG e integração MCP.",
+      "Pipeline de build e distribuição de instaladores Windows com teste de saúde do backend.",
+    ],
+    decisions: "Uma base SQLite local mantém os dados disponíveis sem depender de um servidor de banco separado. O aplicativo reúne frontend e motor Python no instalador; a atualização preserva os dados locais e exige confirmação do usuário.",
+    result: "Código-fonte público e instalador Windows v0.3.42 publicado com assinatura e metadados de atualização. O README documenta os testes e a reprodução do build.",
+    repository: "https://github.com/ppalvesp/backend-cognitive-lab",
+    release: "https://github.com/ppalvesp/backend-cognitive-lab/releases/tag/v0.3.42",
+    technologies: ["FastAPI", "Python", "Next.js", "SQLAlchemy", "SQLite", "JWT", "RAG", "MCP", "Tauri"],
+  },
+  {
+    id: "nubank-notion-sync",
+    eyebrow: "03 · AUTOMAÇÃO DE DADOS",
+    title: "Nubank → Notion Sync",
+    focus: "Importação idempotente e tratamento de falhas em integração com API.",
+    problem: "Registrar transações provenientes de arquivos CSV sem precisar reintroduzir manualmente cada lançamento, evitando duplicidades ao atualizar a mesma base.",
+    architecture: [
+      ["Entrada", "Leitura dos CSVs exportados e normalização dos registros."],
+      ["Processamento", "Regras de categorização, deduplicação e simulação por linha de comando."],
+      ["Saída", "Integração com a API do Notion, tratamento de falhas e novas tentativas."],
+    ],
+    contribution: [
+      "Automação em Python para transformar fatura e extrato em registros estruturados.",
+      "Regras de deduplicação e correção de importações parciais com reexecução segura.",
+      "Testes de regressão usando CSVs fictícios e respostas simuladas do Notion.",
+    ],
+    decisions: "Uma importação que falha no meio não deve arquivar o CSV como se estivesse concluída. O arquivo fica na entrada para nova tentativa, enquanto o controle de duplicidade evita recriar transações já registradas.",
+    result: "Sete testes de regressão aprovados, incluindo falhas de API, reimportação e duplicidade. O projeto é privado: não são publicados extratos, credenciais, valores financeiros ou código-fonte.",
+    technologies: ["Python", "CSV", "Notion API", "Testes de regressão"],
+  },
+];
+
 const navigation = [
   { id: "projeto-principal", label: "Destaque" },
+  { id: "estudos", label: "Estudos" },
   { id: "projetos", label: "Projetos" },
   { id: "sobre", label: "Sobre" },
 ];
@@ -489,6 +567,10 @@ function ProjectCard({ project, onOpen }) {
       <p className="card-category">{project.category}</p>
       <h3>{project.title}</h3>
       <p>{project.description}</p>
+      {project.title === "Backend Cognitive Lab" && project.previews?.[0] && <figure className="card-capture">
+        <img src={project.previews[0].src} alt={project.previews[0].alt} width={project.previews[0].width} height={project.previews[0].height} loading="lazy" />
+        <figcaption>Interface real · ambiente de demonstração</figcaption>
+      </figure>}
       <TechnologyTags technologies={project.technologies} />
       <button
         type="button"
@@ -573,10 +655,16 @@ function FeaturedProject({ onOpen }) {
           </div>
           <div className="featured-visual contribution-visual" aria-label="Resumo técnico das contribuições">
             <div className="contribution-caption">
-              <span>CONTRIBUIÇÃO · ARQUITETURA</span>
+              <span>EVIDÊNCIA VISUAL · INTERFACE</span>
               <span>GUILD FORTRESS</span>
             </div>
-            <div className="contribution-flow">
+            {project.previews?.[0] && <figure className="featured-capture">
+              <a href={project.previews[0].src} target="_blank" rel="noopener noreferrer" aria-label="Abrir captura do portal em tamanho original">
+                <img src={project.previews[0].src} alt={project.previews[0].alt} width={project.previews[0].width} height={project.previews[0].height} />
+              </a>
+              <figcaption>{project.previews[0].caption}</figcaption>
+            </figure>}
+            {!project.previews?.length && <div className="contribution-flow">
               <div className="contribution-layer">
                 <span className="layer-index">01</span>
                 <div><h3>Interface web</h3><p>React · TypeScript · portal do jogador e da staff</p></div>
@@ -589,14 +677,65 @@ function FeaturedProject({ onOpen }) {
                 <span className="layer-index">03</span>
                 <div><h3>Persistência e validação</h3><p>MySQL · migrações · testes de regressão</p></div>
               </div>
-            </div>
+            </div>}
             <div className="contribution-proof">
               <div><strong>2</strong><span>PRs com alterações<br />incorporadas à main</span></div>
               <div><strong>Full-stack</strong><span>Frontend próprio, contribuições<br />ao backend existente</span></div>
             </div>
-            <p className="contribution-note">Visão esquemática das áreas de atuação, não uma captura do produto. Backend original do mantenedor.</p>
+            <p className="contribution-note">Contribuição ao projeto existente; o backend original é do mantenedor.</p>
           </div>
         </article>
+      </div>
+    </section>
+  );
+}
+
+function CaseStudies() {
+  return (
+    <section className="case-section page-wrap" id="estudos" aria-labelledby="cases-title" data-reveal>
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">ENGENHARIA EM PRÁTICA</p>
+          <h2 id="cases-title">Estudos <span className="gold-dot">de caso.</span></h2>
+        </div>
+        <p>Três projetos para entender o problema, a arquitetura, as decisões técnicas e as evidências de resultado.</p>
+      </div>
+      <div className="case-list">
+        {caseStudies.map(study => {
+          const relatedProject = study.id === "guild-fortress" ? guildFortressProject : study.id === "backend-cognitive-lab" ? backendLabProject : nubankProject;
+          return (
+          <details className="case-card" key={study.id} id={"caso-" + study.id}>
+            <summary className="case-summary">
+              <div>
+                <p className="eyebrow">{study.eyebrow}</p>
+                <h3>{study.title}</h3>
+                <p>{study.focus}</p>
+              </div>
+              <span className="case-toggle" aria-hidden="true"></span>
+            </summary>
+            <div className="case-body">
+              <div className="case-part"><h4>Problema</h4><p>{study.problem}</p></div>
+              <div className="case-part"><h4>Arquitetura</h4>
+                <div className="case-flow">
+                  {study.architecture.map(([label, detail]) => (
+                    <div key={label}><strong>{label}</strong><p>{detail}</p></div>
+                  ))}
+                </div>
+                <p className="case-note">Esquema técnico de alto nível; não representa a infraestrutura de produção.</p>
+              </div>
+              {relatedProject.previews?.length > 0 && <div className="case-part case-gallery"><ProjectGallery project={relatedProject} /></div>}
+              <div className="case-part"><h4>Contribuições do projeto</h4><ul>{study.contribution.map(item => <li key={item}>{item}</li>)}</ul></div>
+              <div className="case-part"><h4>Decisões e desafios</h4><p>{study.decisions}</p></div>
+              <div className="case-part case-result"><h4>Resultados e validação</h4><p>{study.result}</p></div>
+              <TechnologyTags technologies={study.technologies} />
+              {study.repository && <div className="case-links">
+                <a className="text-link" href={study.repository} target="_blank" rel="noopener noreferrer">Código e documentação</a>
+                <a className="text-link" href={study.release} target="_blank" rel="noopener noreferrer">Versão publicada</a>
+              </div>}
+            </div>
+          </details>
+          );
+        })}
       </div>
     </section>
   );
@@ -670,6 +809,7 @@ function App() {
             <div className="hero-actions">
               <a className="text-link" href="#projetos">Explorar projetos <span aria-hidden="true">↓</span></a>
               <a className="text-link" href="#sobre">Contato</a>
+              <a className="text-link" href={previewUrl("curriculo/Pedro-Paulo-Pessoa-Curriculo.pdf")} target="_blank" rel="noopener noreferrer">Currículo (PDF)</a>
             </div>
           </div>
           <HeroArtwork />
@@ -681,6 +821,8 @@ function App() {
         </section>
 
         <FeaturedProject onOpen={openProject} />
+
+        <CaseStudies />
 
         <section className="projects-section page-wrap" id="projetos" aria-labelledby="projects-title" data-reveal>
           <div className="section-heading">
@@ -731,8 +873,12 @@ function App() {
                   <a className="text-link" href="mailto:ppalvesp.med@gmail.com">
                     ppalvesp.med@gmail.com <span aria-hidden="true">↗</span>
                   </a>
-                  <a className="text-link" href="tel:+5562986264525">
-                    +55 (62) 98626-4525 <span aria-hidden="true">↗</span>
+                  <a className="text-link" href="https://www.linkedin.com/in/pedro-paulo-alves-pessoa-9ba343368/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                  <a className="text-link" href={previewUrl("curriculo/Pedro-Paulo-Pessoa-Curriculo.pdf")} target="_blank" rel="noopener noreferrer">
+                    Currículo em PDF
+                  </a>
+                  <a className="text-link" href={previewUrl("curriculo/Pedro-Paulo-Pessoa-Curriculo.docx")} download>
+                    Currículo em DOCX
                   </a>
                 </div>
               </div>

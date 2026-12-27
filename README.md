@@ -95,11 +95,11 @@ Python · JavaScript · TypeScript · React · Electron · Vite · Go · Node.js
 
 O site deste portfólio usa React e Vite. A interface combina uma direção visual editorial em tema escuro, layouts responsivos e componentes acessíveis. Para executá-lo localmente, instale as dependências com `npm ci` e inicie o servidor com `npm run dev`. Para gerar os arquivos de publicação, use `npm run build`.
 
-Na seção Sobre, os contatos de e-mail e telefone podem ser abertos pelo aplicativo correspondente do dispositivo.
+Na seção Sobre, é possível acessar o e-mail profissional, o perfil do LinkedIn e baixar o currículo em PDF ou DOCX. O currículo segue uma estrutura de leitura por ATS (texto selecionável, uma coluna e seções convencionais).
 
 Use “Conhecer projeto” para abrir recursos, tecnologias e desafios. A janela pode ser fechada pelo botão “Fechar” ou pela tecla Esc. Os filtros Web, Backend, IA, Automação, Discord e Windows se aplicam à lista de outros projetos; o Guild Fortress fica sempre em destaque. O menu indica a seção atual durante a rolagem.
 
-Os detalhes incluem capturas da calculadora, da IDE e do otimizador, além de uma demonstração 3D da IDE com dados simulados. A animação não representa atividade real de agentes. As legendas identificam telas sem eventos ou sem backend, e projetos sem uma captura segura disponível mostram essa limitação.
+A seção Estudos de caso descreve problema, arquitetura, contribuição, decisões e validação de Guild Fortress, Backend Cognitive Lab e Nubank → Notion Sync. Os detalhes incluem capturas reais do Guild Fortress (sessão anônima simulada, sem dados de membros) e do Backend Cognitive Lab (perfil de estudo demonstrativo), da calculadora, da IDE e do otimizador, além de uma demonstração 3D da IDE com dados simulados. A animação não representa atividade real de agentes. As legendas identificam telas sem eventos ou sem backend, e projetos sem uma captura segura disponível mostram essa limitação.
 
 Para atualizar as capturas automaticamente no Windows, use `npm run capture:previews`, com Chrome instalado, a calculadora local em `http://127.0.0.1:8180` e as pastas `agent-ide` e `otimizador-windows` ao lado deste repositório. A captura da calculadora usa um navegador novo no modo visitante; a IDE usa um arquivo temporário vazio e não lê conversas; o otimizador serve apenas a tela de acesso, sem iniciar seu backend nem alterar o PC. Revise as imagens antes de publicar.
 

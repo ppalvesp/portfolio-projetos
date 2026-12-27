@@ -66,7 +66,7 @@ test("navigation follows scrolling and page fits the viewport", async ({ page })
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   const nav = page.getByRole("navigation", { name: "Navegação principal" });
-  for (const [label, section] of [["Destaque", "projeto-principal"], ["Projetos", "projetos"], ["Sobre", "sobre"]]) {
+  for (const [label, section] of [["Destaque", "projeto-principal"], ["Estudos", "estudos"], ["Projetos", "projetos"], ["Sobre", "sobre"]]) {
     await nav.getByRole("link", { name: label, exact: true }).click();
     await expect(nav.getByRole("link", { name: label, exact: true })).toHaveAttribute("aria-current", "location");
     expect(await page.locator(`#${section}`).evaluate(el => el.getBoundingClientRect().top))
@@ -76,26 +76,47 @@ test("navigation follows scrolling and page fits the viewport", async ({ page })
   expect(errors).toEqual([]);
 });
 
-test("contact links expose the email and phone", async ({ page }) => {
+test("contact exposes the professional email and both resume formats, not a personal telephone", async ({ page }) => {
   const about = page.locator("#sobre");
   await expect(about.getByRole("heading", { name: "Contato" })).toBeVisible();
   await expect(about.getByRole("link", { name: "ppalvesp.med@gmail.com" }))
     .toHaveAttribute("href", "mailto:ppalvesp.med@gmail.com");
-  await expect(about.getByRole("link", { name: "+55 (62) 98626-4525" }))
-    .toHaveAttribute("href", "tel:+5562986264525");
+  await expect(about.locator('a[href^="tel:"]')).toHaveCount(0);
+  await expect(about.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/pedro-paulo-alves-pessoa-9ba343368/");
+  const pdf = about.getByRole("link", { name: "Currículo em PDF" });
+  const docx = about.getByRole("link", { name: "Currículo em DOCX" });
+  await expect(pdf).toHaveAttribute("href", "/curriculo/Pedro-Paulo-Pessoa-Curriculo.pdf");
+  await expect(docx).toHaveAttribute("href", "/curriculo/Pedro-Paulo-Pessoa-Curriculo.docx");
+  for (const link of [pdf, docx]) {
+    const response = await page.request.get(await link.getAttribute("href"));
+    expect(response.ok()).toBeTruthy();
+  }
+});
+
+test("case studies open independently and describe attribution and results", async ({ page }) => {
+  const cases = page.locator("#estudos");
+  await expect(cases.locator("details")).toHaveCount(3);
+  for (const name of ["Guild Fortress Portal", "Backend Cognitive Lab", "Nubank → Notion Sync"]) {
+    const card = cases.locator("details").filter({has: page.getByRole("heading",{name,exact:true})});
+    await card.locator("summary").click();
+    await expect(card).toHaveAttribute("open", "");
+    await expect(card.getByRole("heading",{name:"Resultados e validação"})).toBeVisible();
+    await card.locator("summary").click();
+    await expect(card).not.toHaveAttribute("open", "");
+  }
 });
 
 test("featured Guild Fortress describes collaboration and verified evidence without linking private repositories", async ({ page }) => {
   const section = page.locator("#projeto-principal");
   await expect(section.getByRole("heading", { name: /Guild Fortress/ })).toBeVisible();
-  await expect(section.getByText("API e regras de negócio", { exact: true })).toBeVisible();
-  await expect(section.getByText(/Backend original do mantenedor/)).toBeVisible();
+  await expect(section.getByRole("img", {name:/Interface real de acesso ao Guild Fortress/})).toBeVisible();
+  await expect(section.getByText(/backend original é do mantenedor/)).toBeVisible();
   await section.getByRole("button", { name: "Conhecer projeto: Guild Fortress Portal" }).click();
   const dialog = page.getByRole("dialog", { name: "Guild Fortress Portal" });
   await expect(dialog.getByRole("heading", { name: "Minha contribuição" })).toBeVisible();
   await expect(dialog.getByText(/backend original pertence ao mantenedor/)).toBeVisible();
   await expect(dialog.getByText(/Duas pull requests/)).toBeVisible();
-  await expect(dialog.getByRole("link")).toHaveCount(0);
+  await expect(dialog.getByRole("link", { name: "Ver repositório público" })).toHaveCount(0);
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
 });
